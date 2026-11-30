@@ -10,14 +10,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-397161"></a>
 </p>
 
-<p align="center">
-  <a href="#quick-start"><strong>Quick start</strong></a> ·
-  <a href="#receive-a-stream">Live streams</a> ·
-  <a href="#modules">Spatial tools</a> ·
-  <a href="#swift-packages">Swift</a> ·
-  <a href="https://doc.ancoraspring.com/asmagic">Documentation</a> ·
-  <a href="README.zh-CN.md">简体中文</a>
-</p>
+<p align="center"><a href="https://doc.ancoraspring.com/asmagic">Documentation</a></p>
 
 ## Quick start
 

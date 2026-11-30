@@ -1,4 +1,4 @@
-include LICENSE README.md README.zh-CN.md CHANGELOG.md CONTRIBUTING.md
+include LICENSE README.md CHANGELOG.md CONTRIBUTING.md
 recursive-include docs *.md *.png *.svg
 recursive-include examples *.py *.md *.json
 recursive-include tests *.py *.md *.json *.bin
