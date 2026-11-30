@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- Import `asDevice`, `asTriad`, and `asCube` directly after installing the asMagic SDK. The same components are available from `asMagic` under their full names.
+
 ## 1.3.0
 
 - Add the `asMagic` Python entry point for stream receivers and the bundled `Device`, `Triad`, and `Cube` modules.
