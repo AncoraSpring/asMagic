@@ -2,7 +2,7 @@
   <img src="docs/assets/sdk-banner.png" alt="asMagic Python SDK">
 </h1>
 
-<p align="center">Stream iPhone sensors, work with device coordinates, and build geometry for MuJoCo and 3D printing.</p>
+<p align="center">Receive live Apple device streams, transform device coordinates, and build geometry for MuJoCo and 3D printing.</p>
 
 <p align="center">
   <a href="https://github.com/AncoraSpring/asMagic/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/AncoraSpring/asMagic/actions/workflows/ci.yml/badge.svg"></a>
@@ -12,20 +12,22 @@
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
-  <a href="#modules">Modules</a> ·
-  <a href="examples/documentation/README.md">Examples</a> ·
+  <a href="#receive-a-stream">Live streams</a> ·
+  <a href="#modules">Spatial tools</a> ·
+  <a href="#swift-packages">Swift</a> ·
+  <a href="https://doc.ancoraspring.com/asmagic">Documentation</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 ## Quick start
 
-Install in a virtual environment with Python 3.10 or later and Git.
+Use Python 3.10 or later and Git. Run the install command in a virtual environment.
 
 ```bash
 python -m pip install "asmagic @ git+https://github.com/AncoraSpring/asMagic.git@v1.4.0"
 ```
 
-Query an iPhone frame, export RGB axes for MuJoCo, and generate a printable calibration cube.
+Query a device frame, export RGB axes for MuJoCo, and create a printable calibration cube. This example runs without an iPhone or a graphics window.
 
 ```python
 import asDevice
@@ -42,20 +44,11 @@ cube.export_stl("cube.stl")
 cube.export_marker_svg("markers.svg")
 ```
 
-You can also import all three with `from asMagic import asDevice, asTriad, asCube`. Native MuJoCo viewers require a desktop OpenGL context. The exports above run headlessly.
-
-## Modules
-
-| Import | Use it to | Guide |
-| --- | --- | --- |
-| `asMagic` | Receive camera, depth, motion, controller, and tracking streams | [Stream examples](examples/documentation/README.md) |
-| `asDevice` | Look up iPhone and iPad frames and transform coordinates | [Device coordinate standard](https://doc.ancoraspring.com/asmagic/sensors-and-simulation/device-coordinate-standard) |
-| `asTriad` | Draw RGB coordinate axes in MuJoCo and export them for printing | [asTriad guide](https://doc.ancoraspring.com/asmagic/sensors-and-simulation/astriad) |
-| `asCube` | Generate ArUco calibration cubes and add MuJoCo view controls | [asCube guide](https://doc.ancoraspring.com/asmagic/sensors-and-simulation/ascube) |
+All three imports come from the same installation. Use `from asMagic import asDevice, asTriad, asCube` if you prefer a single import statement.
 
 ## Receive a stream
 
-In the [asMagic iPhone app](https://apps.apple.com/app/id6661033548), select **Camera + AR** in **Stream**, enable **AR Data** in **Send settings**, and keep the app open. For USB, use asMagic 3.2 or later, connect a data cable, and trust the computer. For Wi-Fi, join the same network and pass the iPhone’s IP address in place of `"usb"`.
+In the [asMagic iPhone app](https://apps.apple.com/app/id6661033548), select **Camera + AR** in **Stream**, enable **AR Data** in **Send settings**, and keep the app open. For Wi-Fi or Ethernet, replace `"usb"` with the iPhone’s network IP address. For USB, use asMagic 3.2 or later, connect a data cable, and trust the computer. Follow the [connection quick start](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/quick-start) for host setup and device selection.
 
 ```python
 from asMagic import ARDataSubscriber
@@ -66,8 +59,74 @@ with ARDataSubscriber("usb") as receiver:
         print(frame.timestamp)
 ```
 
-See [USB setup](docs/USB.md) for host requirements and [Wi-Fi and USB examples](examples/documentation/README.md) for individual streams. Use `asmagic-test` for connection diagnostics.
+### Available data
+
+| Data and Python entry point | What you can read |
+| --- | --- |
+| [Camera video](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/camera-data-receiving-examples) · `CameraDataSubscriber` | RGB frames from the selected lens, orientation, image dimensions, frame IDs, and JPEG or HEVC payloads. Read decoded arrays, preview upright images, or save frames. |
+| [AR and depth](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/ar-data-receiving-examples) · `ARDataSubscriber` | RGB, depth and confidence when available, camera intrinsics, pose matrices, velocity, and shared-world metadata. |
+| [iPhone IMU](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/imu-data-receiving-examples) · `IMUDataSubscriber` | Accelerometer, gyroscope, magnetometer, gravity, and user acceleration. Check presence flags for individual sensors. |
+| [Controllers](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/joystick-receiving-example) · `JoystickDataSubscriber` | Sticks, named buttons, triggers, D-pad, and available motion, battery, and connection state. |
+| [3D body](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/body-tracking) · `BodyTrackingDataSubscriber`, `ARBodyDataSubscriber` | ARKit’s 91-joint skeleton or MediaPipe’s 33-landmark, multi-person output. Read named joints, confidence, person IDs, and available coordinate spaces. See the [joint catalog](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/body-tracking/body-joint-catalog). |
+| [2D upper body](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/upper-body-tracking) · `BodyPoseDataSubscriber` | Upper-body landmarks, relative joint positions and angles, confidence, and detection FPS. |
+| [Hands](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/hand-tracking) · `HandPoseDataSubscriber` | Left and right hands, up to 21 named joints per hand, confidence, pixel coordinates, and fixed-layout arrays for analysis. |
+| [Face](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/face-and-hand-tracking) · `FaceDataSubscriber` | Face location and landmarks. TrueDepth frames can include a metric mesh and 52 blendshapes. Vision frames provide 2D landmarks. |
+| [AirPods motion](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/airpods-and-gripper) · `AirPodsDataSubscriber` | Head rotation as an x, y, z, w quaternion and its source timestamp. |
+| [Apple Watch motion](docs/api.md#watch-http-interface) · `WatchIMUReceiver` | Attitude, rotation rate, gravity, and acceleration. Receive HTTP batches or iterate samples. The [iPhone USB relay](docs/device-testing.md#usb-device-checks) also carries Watch batches. |
+| [Gripper data](docs/protocols.md#controller-motion-and-gripper) · `ClawDataSubscriber` | Gripper angle and optional motor data for the first or second gripper. |
+
+Earlier senders are supported through `FaceAndHandTrackingDataSubscriber`, `MagiClawDataSubscriber`, and `LegacyWatchDataSubscriber`. [Compatibility APIs](docs/api.md#raw-and-legacy-apis) · [Wire protocol reference](docs/protocols.md)
+
+### Processing and diagnostics
+
+| Task | SDK support |
+| --- | --- |
+| Receive and decode | Read one frame, iterate, or run a callback per frame. Use `subscribe()` to select by name, inspect a frame’s original Protobuf, or decode a saved payload. Use `ProtobufSubscriber` with an explicit schema for raw messages. [Python API reference](docs/api.md) |
+| Preview and plot | Display RGB and depth, show body, hand, and face tracks with `TrackingPlotter`, or open the dedicated `HandTrackingWindow`. Save a figure in a headless environment. [Plotting API](docs/api.md#optional-tracking-plots) |
+| Discover USB devices | List devices and check the host USB service in Python with `usb_devices()` and `usb_status()`. Use the `asmagic usb` CLI to list a UDID, diagnose, or set up the connection. [USB setup and device selection](docs/USB.md) |
+| Exchange USB data | Use `USBConnection` to publish JSON, JPEG, or binary data, receive packets, and exchange acknowledged commands with the app. [Duplex USB examples](docs/USB.md#send-data-and-receive-acknowledged-commands) |
+| Test an app stream | Use `asmagic-test` for guided Wi-Fi and USB checks, image and tracking previews, and JSON reports with frame counts and decode errors. [Command-line guide](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/command-line) |
+
+Run the [Wi-Fi and USB examples](examples/documentation/README.md) or use the [troubleshooting guide](https://doc.ancoraspring.com/asmagic/python-sdk/receiving-streamed-data/troubleshooting-and-compatibility) to diagnose a connection or missing field.
+
+## Modules
+
+### asDevice
+
+Device coordinates for 30 iPhone Pro, iPhone Pro Max, and iPad Pro models. The catalog records model revisions, nominal dimensions, and the sources for those dimensions. [Coordinate standard](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/device-coordinate-standard) · [Model reference](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/device-coordinate-standard/models)
+
+- Use `DeviceFrames` to resolve body, screen, and camera-cover references in the current display orientation. Convert UI pixels to a physical display frame using the actual canvas size.
+- Compose and invert rigid `Transform` values, map points and directions, and track known or unresolved links with `FrameGraph`.
+- Use `DeviceWorld` to relate several tracked devices in one coordinate space. Keep the world fixed at the initial reference pose or let it follow the reference device.
+- Build rays and frusta with calibrated `CameraIntrinsics`. Generate a MuJoCo body with reference sites using `mujoco_body_xml()`. Camera-cover dimensions describe mechanical references. Optical alignment requires the camera calibration for the physical device.
+
+### asTriad
+
+Parametric RGB coordinate frames for MuJoCo. The sphere marks the origin. Frame placement uses meters and the sphere diameter is specified in millimeters. [asTriad guide](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad)
+
+- Place frames at fixed poses or attach them to MuJoCo bodies, geoms, and sites with local offsets and rotations. Resize a frame, toggle individual axes, and control labels while it is displayed. [Placement and attachment](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/simulation)
+- Display multiple frames in an existing viewer with `TriadOverlay` or use the installed `asTriad` viewer and its attachment demo. [Viewer setup](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/quick-start) · [Robot examples](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/examples)
+- Export STL in millimeters for printing or MJCF in meters for MuJoCo. Select the positive axes to include. [Print export](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/printing)
+
+### asCube
+
+Printable calibration geometry and MuJoCo camera navigation. Cube size is the distance between opposite planar faces, in millimeters. [asCube guide](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube)
+
+- Configure the rounded cube, corner flats, insert seats, and diagonal access bores with `CubeSpec`. Build a mesh, export a printable STL, or export a self-contained MJCF scene. [3D printing](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube/printing)
+- Use the `blade34` ArUco preset or load a custom `MarkerLayout`. Export marker IDs, the marker-to-cube transforms and corners as JSON, or an SVG label sheet to print at actual size. Toggle marker visibility in MuJoCo. [ArUco markers](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube/markers)
+- Add `ViewCube` to a simulation for click-to-snap views and drag-to-orbit controls. Use `Viewer` to open an MJCF scene or integrate an active MuJoCo model. The `ascube` command also supports orthographic views, PNG screenshots, and headless exports. [MuJoCo integration](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube/simulation) · [Cube quick start](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube/quick-start)
+
+Native MuJoCo views require a desktop OpenGL context. Geometry exports run headlessly.
+
+## Swift packages
+
+The Swift packages are distributed separately. Each guide lists the package URL and the product to add in Xcode.
+
+| Swift product | Platforms and use |
+| --- | --- |
+| [`asDevice`](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/device-coordinate-standard/swift) | iOS 17+ and macOS 13+. Device frames and shared coordinate spaces. The guide lists the required repository access. |
+| [`asTriad`](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/realitykit) | iOS 15+, macOS 12+, and visionOS 1+. Native RGB coordinate-frame entities for RealityKit. |
 
 ## Contributing
 
-See [Contributing](CONTRIBUTING.md) for local tests and example maintenance, and [Changelog](CHANGELOG.md) for release history.
+See [Contributing](CONTRIBUTING.md) for local tests and example maintenance, and [Changelog](CHANGELOG.md) for release history. The source is available under the [MIT license](LICENSE).
