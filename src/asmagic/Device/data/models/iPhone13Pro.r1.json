@@ -1,0 +1,509 @@
+{
+  "schema_version": "0.1",
+  "spec_version": "0.1-draft",
+  "model_key": "iPhone13Pro",
+  "display_name": "iPhone 13 Pro",
+  "definition_revision": 1,
+  "unit": "m",
+  "measurement_status": "nominal",
+  "default_orientation": "landscape_left",
+  "coordinate_rule_provenance": {
+    "publisher": "asDevice project",
+    "spec_version": "0.1-draft",
+    "definition_revision": 1,
+    "repository_documents": [
+      "docs/standard.md",
+      "docs/model-reference.md"
+    ],
+    "scope": "asDevice defines datums and right-handed axes; Apple supplies nominal source dimensions."
+  },
+  "dimensions": {
+    "width_m": 0.07152,
+    "height_m": 0.14671,
+    "body_thickness_m": 0.00765,
+    "screen_to_back_m": 0.00765,
+    "display_active_width_m": 0.06458,
+    "display_active_height_m": 0.13977
+  },
+  "dimension_provenance": {
+    "width_m": {
+      "source_id": "apple-iPhone13Pro",
+      "locator": "sheet 1: PRODUCT WIDTH, PRODUCT LENGTH, PRODUCT THICKNESS",
+      "source_value": "71.52",
+      "source_unit": "mm"
+    },
+    "height_m": {
+      "source_id": "apple-iPhone13Pro",
+      "locator": "sheet 1: PRODUCT WIDTH, PRODUCT LENGTH, PRODUCT THICKNESS",
+      "source_value": "146.71",
+      "source_unit": "mm"
+    },
+    "body_thickness_m": {
+      "source_id": "apple-iPhone13Pro",
+      "locator": "sheet 1: PRODUCT WIDTH, PRODUCT LENGTH, PRODUCT THICKNESS",
+      "source_value": "7.65",
+      "source_unit": "mm"
+    },
+    "screen_to_back_m": {
+      "source_id": "apple-iPhone13Pro",
+      "locator": "sheet 1: PRODUCT WIDTH, PRODUCT LENGTH, PRODUCT THICKNESS",
+      "source_value": "7.65",
+      "source_unit": "mm",
+      "datum_rule": "asDevice adopts the nominal body thickness as the separation of central front-glass and rear-body datums; protrusions excluded."
+    },
+    "display_active_width_m": {
+      "source_id": "apple-iPhone13Pro",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA width/length; centred bounding rectangle",
+      "source_value": "64.58",
+      "source_unit": "mm"
+    },
+    "display_active_height_m": {
+      "source_id": "apple-iPhone13Pro",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA width/length; centred bounding rectangle",
+      "source_value": "139.77",
+      "source_unit": "mm"
+    },
+    "display_active_bounds_native_m": {
+      "source_id": "apple-iPhone13Pro",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA width/length; centred bounding rectangle",
+      "bounds_native_mm": [
+        3.47,
+        3.47,
+        68.05,
+        143.24
+      ],
+      "derivation": "centred nominal active-area bounding rectangle; independently rounded labels may differ by 0.005 mm"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "apple-iPhone13Pro",
+      "publisher": "Apple Inc.",
+      "title": "iPhone 13 Pro dimensional drawings",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-13-pro.pdf",
+      "sha256": "b46fdb2776683e8ca98e6cf630d100ba10a2b6f1850faeb24969b73ca1dffd19",
+      "accessed_date": "2026-11-24"
+    }
+  ],
+  "frame_definitions": {
+    "00": {
+      "definition_name": "iPhone13Pro_00",
+      "status": "contextual",
+      "origin": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPhone13Pro_01"
+      },
+      "axes": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPhone13Pro_01"
+      },
+      "required_parameters": [
+        "device_id",
+        "reference_mode"
+      ]
+    },
+    "01": {
+      "definition_name": "iPhone13Pro_01",
+      "status": "defined",
+      "origin": {
+        "rule": "body_bounding_rectangle_center_on_screen_surface",
+        "portrait_top_left_uv_m": [
+          0.03576,
+          0.073355
+        ],
+        "position_in_self_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "screen_plane": "nominal central exterior front cover-glass tangent plane, without an added protector",
+        "derivation": "u=width_m/2, v=height_m/2; u right and v down are 2D drawing distances, not a second 3D rigid frame"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_up",
+        "z": "screen_outward"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "extrinsics_to_other_frames": "not_implied"
+    },
+    "02": {
+      "definition_name": "iPhone13Pro_02",
+      "status": "defined",
+      "origin": {
+        "same_as": "iPhone13Pro_01"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_down",
+        "z": "screen_inward"
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "03": {
+      "definition_name": "iPhone13Pro_03",
+      "status": "defined",
+      "origin": {
+        "rule": "back_datum_center",
+        "back_plane": "nominal rear-body support plane; camera plateau and rings excluded"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "view_convention": "Face the rear while keeping the physical up direction of the current display orientation."
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "04": {
+      "definition_name": "iPhone13Pro_04",
+      "status": "defined",
+      "origin": {
+        "rule": "ui_canvas_pixel_grid_top_left_on_screen_plane",
+        "active_bounds_native_m": [
+          0.00347,
+          0.00347,
+          0.06805,
+          0.14324
+        ],
+        "bounds_convention": "left, top, right, bottom; native-portrait body drawing u right and v down, in metres",
+        "pixel_grid_origin": "outer top-left corner (0,0) of the UI canvas",
+        "pixel_centres": "pixel (i,j) has grid coordinates (i+0.5,j+0.5)",
+        "canvas_rule": "The default is the full active display bounding rectangle. A caller may supply explicit ui_viewport_native_m bounds for an actual UI subviewport."
+      },
+      "axes": {
+        "same_as": "iPhone13Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "pixel_mapping": {
+        "pixel_axes": {
+          "u": "canvas_right",
+          "v": "canvas_down"
+        },
+        "metric_axes": "same as 01; +X right and +Y up",
+        "canvas_size_px": "caller-supplied positive integer width and height for the current UI canvas",
+        "mapping": "The rectangular canvas spans the declared physical viewport; canvas bounds are not safe-area insets or a claim that every corner pixel is visible."
+      }
+    },
+    "11": {
+      "definition_name": "iPhone13Pro_11",
+      "status": "defined",
+      "sensor_role": "rear_main_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            13.43,
+            31.35
+          ],
+          "depth_mm": 11.25,
+          "sheet": 1,
+          "source_id": "apple-iPhone13Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.02233,
+          0.042005,
+          -0.01125
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "12": {
+      "definition_name": "iPhone13Pro_12",
+      "status": "defined",
+      "sensor_role": "rear_ultrawide_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            30.08,
+            22.39
+          ],
+          "depth_mm": 11.25,
+          "sheet": 1,
+          "source_id": "apple-iPhone13Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.00568,
+          0.050965,
+          -0.01125
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "16": {
+      "definition_name": "iPhone13Pro_16",
+      "status": "defined",
+      "sensor_role": "rear_telephoto_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            13.43,
+            13.43
+          ],
+          "depth_mm": 11.25,
+          "sheet": 1,
+          "source_id": "apple-iPhone13Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.02233,
+          0.059925,
+          -0.01125
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "13": {
+      "definition_name": "iPhone13Pro_13",
+      "status": "defined",
+      "sensor_role": "lidar",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            30.08,
+            35.35
+          ],
+          "depth_mm": 9.21,
+          "sheet": 2,
+          "feature": "LiDAR exterior keepout-region centre",
+          "source_id": "apple-iPhone13Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.00568,
+          0.038005,
+          -0.00921
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "15": {
+      "definition_name": "iPhone13Pro_15",
+      "status": "defined",
+      "sensor_role": "rear_flash",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            30.08,
+            9.42
+          ],
+          "depth_mm": 9.21,
+          "sheet": 1,
+          "source_id": "apple-iPhone13Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.00568,
+          0.063935,
+          -0.00921
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "14": {
+      "definition_name": "iPhone13Pro_14",
+      "status": "defined",
+      "sensor_role": "front_camera",
+      "geometry_scope": "front_cover_glass_reference",
+      "origin": {
+        "rule": "front_camera_cover_region_center",
+        "source_feature": {
+          "front_uv_mm": [
+            35.76,
+            5.59
+          ],
+          "depth_mm": 0,
+          "sheet": 2,
+          "feature": "front-camera and forward-sensor keepout region centre on front cover glass",
+          "source_id": "apple-iPhone13Pro"
+        },
+        "surface": "front cover-glass datum",
+        "position_in_portrait_01_m": [
+          0.0,
+          0.067765,
+          0.0
+        ]
+      },
+      "axes": {
+        "same_as": "iPhone13Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    }
+  },
+  "notes": [],
+  "source_kind": "engineering_drawing"
+}

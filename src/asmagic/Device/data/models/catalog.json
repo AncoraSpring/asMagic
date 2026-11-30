@@ -1,0 +1,502 @@
+{
+  "schema_version": "1",
+  "models": {
+    "iPhone12Pro": {
+      "display_name": "iPhone 12 Pro",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone12Pro.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone12ProMax": {
+      "display_name": "iPhone 12 Pro Max",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone12ProMax.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone13Pro": {
+      "display_name": "iPhone 13 Pro",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone13Pro.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone13ProMax": {
+      "display_name": "iPhone 13 Pro Max",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone13ProMax.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone14Pro": {
+      "display_name": "iPhone 14 Pro",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone14Pro.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone14ProMax": {
+      "display_name": "iPhone 14 Pro Max",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone14ProMax.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone15Pro": {
+      "display_name": "iPhone 15 Pro",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone15Pro.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone15ProMax": {
+      "display_name": "iPhone 15 Pro Max",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone15ProMax.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone16Pro": {
+      "display_name": "iPhone 16 Pro",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone16Pro.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone16ProMax": {
+      "display_name": "iPhone 16 Pro Max",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone16ProMax.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone17Pro": {
+      "display_name": "iPhone 17 Pro",
+      "family": "iPhone",
+      "latest_revision": 5,
+      "revisions": {
+        "1": "iPhone17Pro.json",
+        "2": "iPhone17Pro.r2.json",
+        "3": "iPhone17Pro.r3.json",
+        "4": "iPhone17Pro.r4.json",
+        "5": "iPhone17Pro.r5.json"
+      },
+      "swift_revisions": [
+        4,
+        5
+      ]
+    },
+    "iPhone17ProMax": {
+      "display_name": "iPhone 17 Pro Max",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone17ProMax.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone18Pro": {
+      "display_name": "iPhone 18 Pro",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone18Pro.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPhone18ProMax": {
+      "display_name": "iPhone 18 Pro Max",
+      "family": "iPhone",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPhone18ProMax.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ]
+    },
+    "iPadPro97A9X": {
+      "display_name": "iPad Pro 9.7-inch (A9X)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro97A9X.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "A9X"
+    },
+    "iPadPro105A10X": {
+      "display_name": "iPad Pro 10.5-inch (A10X Fusion)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro105A10X.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "A10X Fusion"
+    },
+    "iPadPro11A12X": {
+      "display_name": "iPad Pro 11-inch (A12X Bionic)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11A12X.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "A12X Bionic"
+    },
+    "iPadPro11A12Z": {
+      "display_name": "iPad Pro 11-inch (A12Z Bionic)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11A12Z.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "A12Z Bionic"
+    },
+    "iPadPro11M1": {
+      "display_name": "iPad Pro 11-inch (M1)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11M1.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "M1"
+    },
+    "iPadPro11M2": {
+      "display_name": "iPad Pro 11-inch (M2)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11M2.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "M2"
+    },
+    "iPadPro11M4": {
+      "display_name": "iPad Pro 11-inch (M4)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11M4.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "M4"
+    },
+    "iPadPro11M5": {
+      "display_name": "iPad Pro 11-inch (M5)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11M5.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "M5"
+    },
+    "iPadPro129A9X": {
+      "display_name": "iPad Pro 12.9-inch (A9X)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129A9X.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "A9X"
+    },
+    "iPadPro129A10X": {
+      "display_name": "iPad Pro 12.9-inch (A10X Fusion)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129A10X.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "A10X Fusion"
+    },
+    "iPadPro129A12X": {
+      "display_name": "iPad Pro 12.9-inch (A12X Bionic)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129A12X.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "A12X Bionic"
+    },
+    "iPadPro129A12Z": {
+      "display_name": "iPad Pro 12.9-inch (A12Z Bionic)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129A12Z.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "A12Z Bionic"
+    },
+    "iPadPro129M1": {
+      "display_name": "iPad Pro 12.9-inch (M1)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129M1.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "M1"
+    },
+    "iPadPro129M2": {
+      "display_name": "iPad Pro 12.9-inch (M2)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129M2.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "M2"
+    },
+    "iPadPro13M4": {
+      "display_name": "iPad Pro 13-inch (M4)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro13M4.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "M4"
+    },
+    "iPadPro13M5": {
+      "display_name": "iPad Pro 13-inch (M5)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro13M5.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "chip": "M5"
+    }
+  },
+  "legacy_models": {
+    "iPadPro11Gen3": {
+      "display_name": "iPad Pro 11-inch (3rd generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11Gen3.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro11M1"
+    },
+    "iPadPro11Gen4": {
+      "display_name": "iPad Pro 11-inch (4th generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11Gen4.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro11M2"
+    },
+    "iPadPro129Gen5": {
+      "display_name": "iPad Pro 12.9-inch (5th generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129Gen5.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro129M1"
+    },
+    "iPadPro129Gen6": {
+      "display_name": "iPad Pro 12.9-inch (6th generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129Gen6.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro129M2"
+    },
+    "iPadPro11Gen1": {
+      "display_name": "iPad Pro 11-inch (1st generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11Gen1.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro11A12X"
+    },
+    "iPadPro11Gen2": {
+      "display_name": "iPad Pro 11-inch (2nd generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro11Gen2.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro11A12Z"
+    },
+    "iPadPro129Gen1": {
+      "display_name": "iPad Pro 12.9-inch (1st generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129Gen1.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro129A9X"
+    },
+    "iPadPro129Gen2": {
+      "display_name": "iPad Pro 12.9-inch (2nd generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129Gen2.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro129A10X"
+    },
+    "iPadPro129Gen3": {
+      "display_name": "iPad Pro 12.9-inch (3rd generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129Gen3.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro129A12X"
+    },
+    "iPadPro129Gen4": {
+      "display_name": "iPad Pro 12.9-inch (4th generation)",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro129Gen4.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro129A12Z"
+    },
+    "iPadPro97": {
+      "display_name": "iPad Pro 9.7-inch",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro97.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro97A9X"
+    },
+    "iPadPro105": {
+      "display_name": "iPad Pro 10.5-inch",
+      "family": "iPad",
+      "latest_revision": 1,
+      "revisions": {
+        "1": "iPadPro105.r1.json"
+      },
+      "swift_revisions": [
+        1
+      ],
+      "canonical_model_key": "iPadPro105A10X"
+    }
+  }
+}

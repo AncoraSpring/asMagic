@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.bin binary
+*.proto -text -whitespace
+docs/assets/*.svg -whitespace

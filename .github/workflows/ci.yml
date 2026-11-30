@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, python: '3.10'}
+          - {os: ubuntu-24.04, python: '3.14'}
+          - {os: macos-latest, python: '3.12'}
+          - {os: windows-latest, python: '3.12'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+      MUJOCO_GL: disable
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install OpenGL runtime
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgl1 libglib2.0-0t64
+      - name: Install SDK
+        run: python -m pip install ".[dev]"
+      - name: Test
+        run: python -m pytest
+      - name: Check documented examples
+        run: python tools/sync_documentation_examples.py --check
+      - name: Build and check distributions
+        if: runner.os == 'Linux' && matrix.python == '3.14'
+        run: |
+          python -m build
+          python -m twine check dist/*

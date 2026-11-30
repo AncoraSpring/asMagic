@@ -1,0 +1,164 @@
+{
+  "schema_version": "0.1",
+  "spec_version": "0.1-draft",
+  "model_key": "iPhone17Pro",
+  "display_name": "iPhone 17 Pro",
+  "definition_revision": 1,
+  "unit": "m",
+  "measurement_status": "nominal",
+  "default_orientation": "landscape_left",
+  "coordinate_rule_provenance": {
+    "publisher": "asDevice project",
+    "spec_version": "0.1-draft",
+    "definition_revision": 1,
+    "repository_documents": ["docs/naming.md", "docs/standard.md", "docs/models/iphone17pro.md", "docs/cameras.md"],
+    "scope": "Coordinate names, origins, datum-plane choices and axis rules are project definitions; Apple supplies the dimensional source facts, not these coordinate conventions."
+  },
+  "dimensions": {
+    "width_m": 0.07185,
+    "height_m": 0.15001,
+    "body_thickness_m": 0.00875,
+    "screen_to_back_m": null
+  },
+  "dimension_provenance": {
+    "width_m": {"source_id": "apple-iphone17pro-drawing", "sheet": "1 of 4", "label": "PRODUCT WIDTH", "source_value": "71.85", "source_unit": "mm"},
+    "height_m": {"source_id": "apple-iphone17pro-drawing", "sheet": "1 of 4", "label": "PRODUCT LENGTH", "source_value": "150.01", "source_unit": "mm"},
+    "body_thickness_m": {"source_id": "apple-iphone17pro-drawing", "sheet": "1 of 4", "label": "PRODUCT THICKNESS", "source_value": "8.75", "source_unit": "mm"},
+    "screen_to_back_m": {"status": "unknown", "reason": "The exact mapping from PRODUCT THICKNESS to the project's screen and back datum planes has not been adopted as a definition."}
+  },
+  "sources": [
+    {
+      "source_id": "apple-accessory-design-guide",
+      "publisher": "Apple Inc.",
+      "title": "Accessory Design Guidelines for Apple Devices",
+      "release": "R32 Update 1",
+      "document_date": "2026-10-30",
+      "locator": "Section 1.1 Dimensional Drawings, printed page 18",
+      "url": "https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+      "sha256": "d94721a5c78039ec813a897027754fb42ed3d21890d6f1c2af3c02854aafd81e",
+      "accessed_date": "2026-11-16"
+    },
+    {
+      "source_id": "apple-iphone17pro-drawing",
+      "publisher": "Apple Inc.",
+      "title": "iPhone 17 Pro Dimensional Drawings",
+      "document_date": "2025-09-09",
+      "copyright_year": 2026,
+      "pdf_page": 2,
+      "drawing_sheet": "1 of 4",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17-pro.pdf",
+      "sha256": "4bfe2cc77b06a34d4802455b9a2fd0d752d96b33c1dcb80f9326dfe00b7acf9e",
+      "accessed_date": "2026-11-16"
+    }
+  ],
+  "frame_definitions": {
+    "00": {
+      "definition_name": "iPhone17Pro_00",
+      "status": "contextual",
+      "origin": {"rule": "user_or_session_defined", "local_default": "iPhone17Pro_01"},
+      "axes": {"rule": "user_or_session_defined", "local_default": "iPhone17Pro_01"},
+      "required_parameters": ["device_id", "reference_mode"]
+    },
+    "01": {
+      "definition_name": "iPhone17Pro_01",
+      "status": "defined",
+      "origin": {
+        "rule": "body_bounding_rectangle_center_on_screen_surface",
+        "portrait_top_left_uv_m": [0.035925, 0.075005],
+        "position_in_self_m": [0.0, 0.0, 0.0],
+        "screen_plane": "nominal central exterior front cover-glass tangent plane, without an added protector",
+        "derivation": "u=width_m/2, v=height_m/2; u right and v down are 2D drawing distances, not a second 3D rigid frame"
+      },
+      "axes": {"handedness": "right", "x": "display_right", "y": "display_up", "z": "screen_outward"},
+      "required_parameters": ["orientation"],
+      "extrinsics_to_other_frames": "not_implied"
+    },
+    "02": {
+      "definition_name": "iPhone17Pro_02",
+      "status": "defined",
+      "origin": {"same_as": "iPhone17Pro_01"},
+      "axes": {"handedness": "right", "x": "display_right", "y": "display_down", "z": "screen_inward"},
+      "required_parameters": ["orientation"]
+    },
+    "03": {
+      "definition_name": "iPhone17Pro_03",
+      "status": "provisional",
+      "origin": {"rule": "back_datum_center", "position_in_01_m": null},
+      "axes": {"same_as": "iPhone17Pro_01"},
+      "required_parameters": ["orientation", "screen_to_back_m"]
+    },
+    "04": {
+      "definition_name": "iPhone17Pro_04",
+      "status": "provisional",
+      "origin": {"rule": "display_oriented_body_rectangle_top_left_on_screen_plane"},
+      "axes": {"same_as": "iPhone17Pro_01"},
+      "required_parameters": ["orientation"]
+    },
+    "11": {
+      "definition_name": "iPhone17Pro_11",
+      "status": "role_only",
+      "sensor_role": "rear_main_camera",
+      "extrinsics_to_other_frames": "unknown",
+      "origin": null,
+      "axes": null,
+      "required_parameters": ["physical_anchor", "calibration"]
+    },
+    "12": {
+      "definition_name": "iPhone17Pro_12",
+      "status": "role_only",
+      "sensor_role": "rear_ultrawide_camera",
+      "extrinsics_to_other_frames": "unknown",
+      "origin": null,
+      "axes": null,
+      "required_parameters": ["physical_anchor", "calibration"]
+    },
+    "13": {
+      "definition_name": "iPhone17Pro_13",
+      "status": "role_only",
+      "sensor_role": "lidar",
+      "extrinsics_to_other_frames": "unknown",
+      "origin": null,
+      "axes": null,
+      "required_parameters": ["depth_reference_model", "calibration"]
+    },
+    "14": {
+      "definition_name": "iPhone17Pro_14",
+      "status": "role_only",
+      "sensor_role": "front_camera",
+      "extrinsics_to_other_frames": "unknown",
+      "origin": null,
+      "axes": null,
+      "required_parameters": ["physical_anchor", "calibration"]
+    },
+    "11'": {"definition_name": "iPhone17Pro_11'", "status": "reserved", "origin": null, "axes": null, "required_parameters": []},
+    "11''": {"definition_name": "iPhone17Pro_11''", "status": "reserved", "origin": null, "axes": null, "required_parameters": []},
+    "12'": {"definition_name": "iPhone17Pro_12'", "status": "reserved", "origin": null, "axes": null, "required_parameters": []},
+    "12''": {"definition_name": "iPhone17Pro_12''", "status": "reserved", "origin": null, "axes": null, "required_parameters": []},
+    "13'": {"definition_name": "iPhone17Pro_13'", "status": "reserved", "origin": null, "axes": null, "required_parameters": []},
+    "13''": {"definition_name": "iPhone17Pro_13''", "status": "reserved", "origin": null, "axes": null, "required_parameters": []},
+    "13'''": {"definition_name": "iPhone17Pro_13'''", "status": "reserved", "origin": null, "axes": null, "required_parameters": ["depth_reference_model"]},
+    "14'": {"definition_name": "iPhone17Pro_14'", "status": "reserved", "origin": null, "axes": null, "required_parameters": []},
+    "14''": {"definition_name": "iPhone17Pro_14''", "status": "reserved", "origin": null, "axes": null, "required_parameters": []},
+    "11'''": {
+      "definition_name": "iPhone17Pro_11'''", "status": "defined",
+      "geometry_scope": "abstract_optical_convention",
+      "origin": {"rule": "ideal_projection_center", "position_in_01_m": null, "position_in_11_m": null},
+      "axes": {"handedness": "right", "x": "image_right", "y": "image_down", "z": "optical_forward"},
+      "required_parameters": ["camera_model"], "extrinsics_to_other_frames": "unknown"
+    },
+    "12'''": {
+      "definition_name": "iPhone17Pro_12'''", "status": "defined",
+      "geometry_scope": "abstract_optical_convention",
+      "origin": {"rule": "ideal_projection_center_of_declared_camera_model", "position_in_01_m": null, "position_in_12_m": null},
+      "axes": {"handedness": "right", "x": "image_right", "y": "image_down", "z": "optical_forward"},
+      "required_parameters": ["camera_model"], "extrinsics_to_other_frames": "unknown"
+    },
+    "14'''": {
+      "definition_name": "iPhone17Pro_14'''", "status": "defined",
+      "geometry_scope": "abstract_optical_convention",
+      "origin": {"rule": "ideal_projection_center", "position_in_01_m": null, "position_in_14_m": null},
+      "axes": {"handedness": "right", "x": "image_right", "y": "image_down", "z": "optical_forward"},
+      "required_parameters": ["camera_model"], "extrinsics_to_other_frames": "unknown"
+    }
+  }
+}

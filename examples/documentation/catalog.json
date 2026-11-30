@@ -1,0 +1,650 @@
+{
+  "groups": [
+    {
+      "id": "quick_start",
+      "title": "Quick Start",
+      "page": "quick-start.md"
+    },
+    {
+      "id": "camera",
+      "title": "Camera Streaming",
+      "page": "camera-data-receiving-examples.md"
+    },
+    {
+      "id": "ar",
+      "title": "AR Data",
+      "page": "ar-data-receiving-examples.md"
+    },
+    {
+      "id": "imu",
+      "title": "iPhone IMU",
+      "page": "imu-data-receiving-examples.md"
+    },
+    {
+      "id": "joystick",
+      "title": "Joystick",
+      "page": "joystick-receiving-example.md"
+    },
+    {
+      "id": "airpods",
+      "title": "AirPods Motion",
+      "page": "airpods-and-gripper.md"
+    },
+    {
+      "id": "body",
+      "title": "3D Body Tracking",
+      "page": "body-tracking.md"
+    },
+    {
+      "id": "upper_body",
+      "title": "2D Upper-Body Tracking",
+      "page": "upper-body-tracking.md"
+    },
+    {
+      "id": "hand",
+      "title": "Hand Tracking",
+      "page": "hand-tracking.md"
+    },
+    {
+      "id": "face",
+      "title": "Face Tracking",
+      "page": "face-and-hand-tracking.md"
+    }
+  ],
+  "examples": [
+    {
+      "group": "quick_start",
+      "file": "quick_start/01_first_frame.py",
+      "title": "Receive your first frame",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "338166f89c29206796188a41e9db4bdd10497793b2f9cdf31775d22858a151e0"
+    },
+    {
+      "group": "camera",
+      "file": "camera/00_receive_image_data.py",
+      "title": "Read camera image data",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "a4af381e76ec05e16a70e95495ee06eed95e424ed307eea338e2750bd9d7ac47"
+    },
+    {
+      "group": "camera",
+      "file": "camera/00_receive_image_data_usb.py",
+      "title": "Read camera image data",
+      "block": 2,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "c6bde27202e6db2e6c7983649ebaa310b5c7f631c86928333b9c99593aa46130"
+    },
+    {
+      "group": "camera",
+      "file": "camera/01_preview.py",
+      "title": "Live video preview",
+      "block": 3,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "0db098af3ef4257b6c6d9676a9ee6a732619a059e21bbd84c8ed9c8c0fb8aa60"
+    },
+    {
+      "group": "camera",
+      "file": "camera/01_preview_usb.py",
+      "title": "Live video preview",
+      "block": 4,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "cb1b92bce09f2f87b70659160612f0fc0edccf8ff9e61bfcaad27b2b585985c7"
+    },
+    {
+      "group": "camera",
+      "file": "camera/04_jpeg_bytes.py",
+      "title": "Receive JPEG images",
+      "block": 5,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "9bb2bd4811651257e52d9f187d89a5406732aedfbab28c49f79d9972963d3359"
+    },
+    {
+      "group": "camera",
+      "file": "camera/02_rgb_arrays.py",
+      "title": "Read RGB arrays and timestamps",
+      "block": 6,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "4a1ef7c719cb137f50137fa5299ba45918af8c95b5918ede529c40e4ff83cda2"
+    },
+    {
+      "group": "camera",
+      "file": "camera/02_rgb_arrays_usb.py",
+      "title": "Read RGB arrays and timestamps",
+      "block": 7,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "18e6ff33669c29de0deb0b099f650995de5fceef63138aba199a3f21f6d7dd07"
+    },
+    {
+      "group": "camera",
+      "file": "camera/03_save_image.py",
+      "title": "Save one image",
+      "block": 8,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "be689b2368fb76c11f3ffe0df406d7205a83f3f9dbcbd6e95a827c8a42798709"
+    },
+    {
+      "group": "camera",
+      "file": "camera/03_save_image_usb.py",
+      "title": "Save one image",
+      "block": 9,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "d0ad7056069b32d9cd90aeff3584ccb37dc768f552846567679282a81d395371"
+    },
+    {
+      "group": "ar",
+      "file": "ar/01_continuous.py",
+      "title": "Read all AR fields",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "1e973f0c2aba0b0997e632550fd1f0a6f4e5e316cfd1cf239fde3da88d3607f6"
+    },
+    {
+      "group": "ar",
+      "file": "ar/01_continuous_usb.py",
+      "title": "Read all AR fields",
+      "block": 2,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "90e1f8ebd0e97f13b3ab4fc5b55463e445af72be7a344fa41f7c49cf80ea7ea3"
+    },
+    {
+      "group": "ar",
+      "file": "ar/03_display_images.py",
+      "title": "Optionally display color and depth",
+      "block": 3,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "0936f9792af34b0398845689a228d83bc5134130ab2de2b97cdcea1573102aa5"
+    },
+    {
+      "group": "ar",
+      "file": "ar/03_display_images_usb.py",
+      "title": "Optionally display color and depth",
+      "block": 4,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "b7610bb47db7a79dac359372d75b949ccb4a4395c9db852272018c02710dd105"
+    },
+    {
+      "group": "ar",
+      "file": "ar/04_image_arrays.py",
+      "title": "Process RGB, depth and confidence arrays",
+      "block": 5,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "00cad9c3203b082bc4cf1e93d5e3ace339add7b9cdc6fad52fe6695596362f8c"
+    },
+    {
+      "group": "ar",
+      "file": "ar/04_image_arrays_usb.py",
+      "title": "Process RGB, depth and confidence arrays",
+      "block": 6,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "a09ffd1c9cc632034fd01359f604e8dada14a04d354d77d0d4c2e4f6add0bcf6"
+    },
+    {
+      "group": "ar",
+      "file": "ar/05_pose_matrices.py",
+      "title": "Positions, quaternions and matrices",
+      "block": 7,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "1067e3e0c63df0fbd70c6a52da4ae0f9bb57b735d13b09babc6d75c072c51d49"
+    },
+    {
+      "group": "ar",
+      "file": "ar/05_pose_matrices_usb.py",
+      "title": "Positions, quaternions and matrices",
+      "block": 8,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "329568fd5b9f21b8206bf84116687407bdfe8051f50956ada0faaad19e8e8a81"
+    },
+    {
+      "group": "ar",
+      "file": "ar/10_selected_fields.py",
+      "title": "Read selected AR fields",
+      "block": 9,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "90e5d4dae2a21151e209b334f8507425ee90115329f7ffaa78b9b174d458dbca"
+    },
+    {
+      "group": "ar",
+      "file": "ar/10_selected_fields_usb.py",
+      "title": "Read selected AR fields",
+      "block": 10,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "737dc931c111553722cae7cc5a6d5bbf79631c881562d50da8b61b440d8b771e"
+    },
+    {
+      "group": "ar",
+      "file": "ar/09_intrinsics.py",
+      "title": "Intrinsics and image size",
+      "block": 11,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "424a573e420c2b4ddf735cdeb0e8fde90f93e66ec34114425e559ebd3bdce224"
+    },
+    {
+      "group": "ar",
+      "file": "ar/09_intrinsics_usb.py",
+      "title": "Intrinsics and image size",
+      "block": 12,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "18e4dd69ec57a4a231e1d1c196cd8822936b5207bdaed6f5ff02e1356c8166f8"
+    },
+    {
+      "group": "imu",
+      "file": "imu/01_all_sensors.py",
+      "title": "Read all available IMU sensors",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "c2ddcdf6a088d19e54947ce9cbec9e99bd3a6a40a2edd43fec301a87990165f8"
+    },
+    {
+      "group": "imu",
+      "file": "imu/01_all_sensors_usb.py",
+      "title": "Read all available IMU sensors",
+      "block": 2,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "48769caaa28e3e78a0db3a3e64d36b90ee0671e11c6c0abbafe8a1ad7db42e8e"
+    },
+    {
+      "group": "imu",
+      "file": "imu/02_quick_start.py",
+      "title": "Read motion continuously",
+      "block": 3,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "5e8f7fbdebef513598ffd1b819214a8205f860180b2c693fa180b2b94598c6b4"
+    },
+    {
+      "group": "imu",
+      "file": "imu/02_quick_start_usb.py",
+      "title": "Read motion continuously",
+      "block": 4,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "e193dbb3f51a7daf28b55c3adc60015916b7be6bbd47d5ef99d462debac33b67"
+    },
+    {
+      "group": "joystick",
+      "file": "joystick/03_named_controls.py",
+      "title": "Read named controller controls",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "6b8f258f9be1d6255b833c4313ffeeaba359faa3233513020cb9f2840e037b94"
+    },
+    {
+      "group": "joystick",
+      "file": "joystick/03_named_controls_usb.py",
+      "title": "Read named controller controls",
+      "block": 2,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "1ef78ce280570016617aed8e8cae25cc245e820559481aa18c47a2b6b3599686"
+    },
+    {
+      "group": "joystick",
+      "file": "joystick/02_full_controller.py",
+      "title": "All named controller data",
+      "block": 3,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "fe362bb531c1a30d78a02fe0fc0fa1842663dbbfd0ff195433938af399d3d503"
+    },
+    {
+      "group": "joystick",
+      "file": "joystick/02_full_controller_usb.py",
+      "title": "All named controller data",
+      "block": 4,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "e24d50eb98ccc92b60d964540cbe2002793e29863c650d4a5749f00abbd616ce"
+    },
+    {
+      "group": "joystick",
+      "file": "joystick/01_sticks_and_buttons.py",
+      "title": "Old API: sticks and numbered buttons",
+      "block": 5,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "ea790abf6131d99e11fe3b88765801cc2d727e4c2ce2566508525178bcf23901"
+    },
+    {
+      "group": "joystick",
+      "file": "joystick/01_sticks_and_buttons_usb.py",
+      "title": "Old API: sticks and numbered buttons",
+      "block": 6,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "5f66886073aaa75fe0383301d135f388446ab0e337ac0b98e62a8477da84c796"
+    },
+    {
+      "group": "airpods",
+      "file": "airpods/01_rotation.py",
+      "title": "AirPods rotation quaternion",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "9456c0f8f22823bfad461ca02f6f7e8d8069453c15d3de77d78d790d089c004c"
+    },
+    {
+      "group": "airpods",
+      "file": "airpods/01_rotation_usb.py",
+      "title": "AirPods rotation quaternion",
+      "block": 2,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "aee120333e4e3fbb1d9ba4a10c6254711ce40bdd540a293418969c5b92845301"
+    },
+    {
+      "group": "body",
+      "file": "body/01_all_joints.py",
+      "title": "Read every person and all native joints",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "4e3ffae5b99cf6023f4e53ff2f5c50cb1be4f1c34bb351cb26fd0f502f7262fe"
+    },
+    {
+      "group": "body",
+      "file": "body/01_all_joints_usb.py",
+      "title": "Read every person and all native joints",
+      "block": 2,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "558f00326e87db38a661ae06485a84e0b366d56659e6421c4e1bd473228ad65a"
+    },
+    {
+      "group": "body",
+      "file": "body/02_named_joints.py",
+      "title": "Read shoulders, elbows, wrists, hips, knees and ankles",
+      "block": 3,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "7f86e06dbe5d1faeb03b3273ceff850df4fc972e483bb2f56569f897076d9384"
+    },
+    {
+      "group": "body",
+      "file": "body/02_named_joints_usb.py",
+      "title": "Read shoulders, elbows, wrists, hips, knees and ankles",
+      "block": 4,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "5bc80c0cc997ddda9c20c1cfdda96eb708f250a0160a15f1f225538413649d5b"
+    },
+    {
+      "group": "body",
+      "file": "body/03_coordinate_spaces.py",
+      "title": "Read skeleton arrays and compare body/world positions",
+      "block": 5,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "69521aba18e4cfc6ecb8c5ebe769732c871d32a62136dd21866133c9331e1881"
+    },
+    {
+      "group": "body",
+      "file": "body/03_coordinate_spaces_usb.py",
+      "title": "Read skeleton arrays and compare body/world positions",
+      "block": 6,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "300872abbe649e7dc27d134dbe5a27e76531ea79ab7131ab18046c3e1e73400b"
+    },
+    {
+      "group": "body",
+      "file": "body/05_person_id.py",
+      "title": "Keep one person by ID across frames",
+      "block": 7,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "dc1772f2e265a2960d985bd764022115c409cb8a3c93a176078a4fd4e787efbb"
+    },
+    {
+      "group": "body",
+      "file": "body/05_person_id_usb.py",
+      "title": "Keep one person by ID across frames",
+      "block": 8,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "7c33527ed6172416aedd66165cded9b0e9667735c3fe0c4aa528772eef70a030"
+    },
+    {
+      "group": "body",
+      "file": "body/06_image_landmarks.py",
+      "title": "Read all raw-image landmarks and pixels",
+      "block": 9,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "5cd2af4a1b36dbdd2596b474ed9f74c788508c54064c9478c850f3ab244bfe13"
+    },
+    {
+      "group": "body",
+      "file": "body/06_image_landmarks_usb.py",
+      "title": "Read all raw-image landmarks and pixels",
+      "block": 10,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "3cfe5cf5cd2f7d2204abfcb5af43e8d10e91c1b43cc247bdc86c5d7a0cc63054"
+    },
+    {
+      "group": "body",
+      "file": "body/04_optional_skeleton.py",
+      "title": "Display all people in separate skeleton panels",
+      "block": 11,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "b6ebb492323ba4769130b47d26f62dd98c65a5ba3bd2d3bc5797f640ca7d2f60"
+    },
+    {
+      "group": "body",
+      "file": "body/04_optional_skeleton_usb.py",
+      "title": "Display all people in separate skeleton panels",
+      "block": 12,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "c37602333f70ba9d80c5e836639207c4ee8cdc262ecb61cbfa239127d0fd135a"
+    },
+    {
+      "group": "upper_body",
+      "file": "upper_body/01_relative_joints.py",
+      "title": "Upper-body joints, angles and detection metadata",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "f53626803a336fd588738cd7bcdf407a6115f286b22f81d16e6c75243a9da9b4"
+    },
+    {
+      "group": "upper_body",
+      "file": "upper_body/01_relative_joints_usb.py",
+      "title": "Upper-body joints, angles and detection metadata",
+      "block": 2,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "5899904b1051ce14f60323b30cb94aba7fedfe684d62701f10ea1929a32a9f11"
+    },
+    {
+      "group": "hand",
+      "file": "hand/01_both_hands.py",
+      "title": "Read all joints from both hands",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "679e37bae3ab776c163e3193672948367becb2717986a6c3cddebc17f4ac8559"
+    },
+    {
+      "group": "hand",
+      "file": "hand/01_both_hands_usb.py",
+      "title": "Read all joints from both hands",
+      "block": 2,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "1bc6544aabaacf3550b9a6f764cba7c020265695e8f8b44163c88409505e4578"
+    },
+    {
+      "group": "hand",
+      "file": "hand/02_named_joints_and_pixels.py",
+      "title": "Wrist and all five fingertips in image coordinates",
+      "block": 3,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "bbd36ec2ec7cb40450af6d3ddf240ee585ef00e2af8e81f80b1d2d11dcb7cc31"
+    },
+    {
+      "group": "hand",
+      "file": "hand/02_named_joints_and_pixels_usb.py",
+      "title": "Wrist and all five fingertips in image coordinates",
+      "block": 4,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "07e7eff48f5ac4ed844000b3300e6a1f3733a95aa2012f817566e645564cbb96"
+    },
+    {
+      "group": "hand",
+      "file": "hand/04_joint_arrays.py",
+      "title": "Read all hand joints as arrays",
+      "block": 5,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "7bff7095bbe3c686b807010a6e407dc66db6b2516213efab5a5a8c8e6fc5e6af"
+    },
+    {
+      "group": "hand",
+      "file": "hand/04_joint_arrays_usb.py",
+      "title": "Read all hand joints as arrays",
+      "block": 6,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "1199e54be731c55a1e7a2879aed05543d2b5e2f08d1261051cdfd121d8333aea"
+    },
+    {
+      "group": "hand",
+      "file": "hand/03_optional_skeleton.py",
+      "title": "Enable or disable both hand skeletons",
+      "block": 7,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "e6d417c281de57134a4f8ec010a5951dc34d586205110bd65618de6be04819b6"
+    },
+    {
+      "group": "hand",
+      "file": "hand/03_optional_skeleton_usb.py",
+      "title": "Enable or disable both hand skeletons",
+      "block": 8,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "b77da600866dfaee0763893431632a8b743db9a2ac05e84532ee5cb541d32130"
+    },
+    {
+      "group": "face",
+      "file": "face/01_face.py",
+      "title": "Face observations and frame metadata",
+      "block": 1,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "bfa46d2934c13abca73a14e88090ec6681ebf0122fc95a12372237de3e7ee5aa"
+    },
+    {
+      "group": "face",
+      "file": "face/01_face_usb.py",
+      "title": "Face observations and frame metadata",
+      "block": 2,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "820931142ea63984e9d544ab034929c952282da643ba116089d09175f5af68bc"
+    },
+    {
+      "group": "face",
+      "file": "face/02_blendshapes.py",
+      "title": "All available facial movement coefficients",
+      "block": 3,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "001f1425a22bc8ffc2af1d12748f85d8d9e6e053eab84bbceeaa8b2415aa2b98"
+    },
+    {
+      "group": "face",
+      "file": "face/02_blendshapes_usb.py",
+      "title": "All available facial movement coefficients",
+      "block": 4,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "88cf18f37277f716b50b6238529e2f6a0ff129864eb7ffba4f9d9b7a652fd98d"
+    },
+    {
+      "group": "face",
+      "file": "face/08_regions_and_box.py",
+      "title": "Read landmark regions and raw bounding-box pixels",
+      "block": 5,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "c6cf9a14e266c0cb7fa1bafbbf848c71dcb732a11fe3abefba3d713b26db44dc"
+    },
+    {
+      "group": "face",
+      "file": "face/08_regions_and_box_usb.py",
+      "title": "Read landmark regions and raw bounding-box pixels",
+      "block": 6,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "fa75e90d74af94d8641e1bc1913d32aa901a5bade38be37b1a38d47f5f7efe0e"
+    },
+    {
+      "group": "face",
+      "file": "face/03_metric_mesh.py",
+      "title": "Metric face vertices and triangle topology",
+      "block": 7,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "d182ed6235207a6fc6370600ab6ecdd42e25398cf981619205e158e3caea2b09"
+    },
+    {
+      "group": "face",
+      "file": "face/03_metric_mesh_usb.py",
+      "title": "Metric face vertices and triangle topology",
+      "block": 8,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "0e15d1d987564b78126d961704fd27974dfb7d4f5b6eaf332e3d5d3ca0dbe8e6"
+    },
+    {
+      "group": "face",
+      "file": "face/07_field_types.py",
+      "title": "Inspect every face field and its Python type",
+      "block": 9,
+      "transport": "network",
+      "kind": "script",
+      "sha256": "61268efafd07406f23a35210906795e3509103f348918f42e0d1db747168a954"
+    },
+    {
+      "group": "face",
+      "file": "face/07_field_types_usb.py",
+      "title": "Inspect every face field and its Python type",
+      "block": 10,
+      "transport": "usb",
+      "kind": "script",
+      "sha256": "7b981de69addbd890163e9c42558148a03f807ca8a1e7dc69df858afff33bb98"
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "schema_version": "0.1",
+  "spec_version": "0.1-draft",
+  "model_key": "iPadPro13M5",
+  "display_name": "iPad Pro 13-inch (M5)",
+  "definition_revision": 1,
+  "unit": "m",
+  "measurement_status": "nominal",
+  "default_orientation": "landscape_left",
+  "coordinate_rule_provenance": {
+    "publisher": "asDevice project",
+    "spec_version": "0.1-draft",
+    "definition_revision": 1,
+    "repository_documents": [
+      "docs/standard.md",
+      "docs/model-reference.md"
+    ],
+    "scope": "asDevice defines datums and right-handed axes; Apple supplies nominal source dimensions."
+  },
+  "dimensions": {
+    "width_m": 0.21553,
+    "height_m": 0.28158,
+    "body_thickness_m": 0.005125,
+    "screen_to_back_m": 0.005125,
+    "display_active_width_m": 0.19914,
+    "display_active_height_m": 0.26519
+  },
+  "dimension_provenance": {
+    "width_m": {
+      "source_id": "apple-iPadPro13M5",
+      "locator": "sheets 1, 2: overall width/height, SYSTEM THICKNESS",
+      "source_value": "215.53",
+      "source_unit": "mm"
+    },
+    "height_m": {
+      "source_id": "apple-iPadPro13M5",
+      "locator": "sheets 1, 2: overall width/height, SYSTEM THICKNESS",
+      "source_value": "281.58",
+      "source_unit": "mm"
+    },
+    "body_thickness_m": {
+      "source_id": "apple-iPadPro13M5",
+      "locator": "sheets 1, 2: overall width/height, SYSTEM THICKNESS",
+      "source_value": "5.125",
+      "source_unit": "mm"
+    },
+    "screen_to_back_m": {
+      "source_id": "apple-iPadPro13M5",
+      "locator": "sheets 1, 2: overall width/height, SYSTEM THICKNESS",
+      "source_value": "5.125",
+      "source_unit": "mm",
+      "datum_rule": "asDevice adopts the nominal body thickness as the separation of central front-glass and rear-body datums; protrusions excluded."
+    },
+    "display_active_width_m": {
+      "source_id": "apple-iPadPro13M5",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA; centred bounding rectangle",
+      "source_value": "199.14",
+      "source_unit": "mm"
+    },
+    "display_active_height_m": {
+      "source_id": "apple-iPadPro13M5",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA; centred bounding rectangle",
+      "source_value": "265.19",
+      "source_unit": "mm"
+    },
+    "display_active_bounds_native_m": {
+      "source_id": "apple-iPadPro13M5",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA; centred bounding rectangle",
+      "bounds_native_mm": [
+        8.195,
+        8.195,
+        207.33499999999998,
+        273.385
+      ],
+      "derivation": "centred nominal active-area bounding rectangle; independently rounded labels may differ by 0.005 mm"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "apple-iPadPro13M5",
+      "publisher": "Apple Inc.",
+      "title": "iPad Pro 13-inch (M5) dimensional drawings",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-13-inch-m5.pdf",
+      "sha256": "f330447da3bb230cb06525fed70e265293139ae939170bd73d04ddf9238e079e",
+      "accessed_date": "2026-11-24"
+    }
+  ],
+  "frame_definitions": {
+    "00": {
+      "definition_name": "iPadPro13M5_00",
+      "status": "contextual",
+      "origin": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPadPro13M5_01"
+      },
+      "axes": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPadPro13M5_01"
+      },
+      "required_parameters": [
+        "device_id",
+        "reference_mode"
+      ]
+    },
+    "01": {
+      "definition_name": "iPadPro13M5_01",
+      "status": "defined",
+      "origin": {
+        "rule": "body_bounding_rectangle_center_on_screen_surface",
+        "portrait_top_left_uv_m": [
+          0.107765,
+          0.14079
+        ],
+        "position_in_self_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "screen_plane": "nominal central exterior front cover-glass tangent plane, without an added protector",
+        "derivation": "u=width_m/2, v=height_m/2; u right and v down are 2D drawing distances, not a second 3D rigid frame"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_up",
+        "z": "screen_outward"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "extrinsics_to_other_frames": "not_implied"
+    },
+    "02": {
+      "definition_name": "iPadPro13M5_02",
+      "status": "defined",
+      "origin": {
+        "same_as": "iPadPro13M5_01"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_down",
+        "z": "screen_inward"
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "03": {
+      "definition_name": "iPadPro13M5_03",
+      "status": "defined",
+      "origin": {
+        "rule": "back_datum_center",
+        "back_plane": "nominal rear-body support plane; camera plateau and rings excluded"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "view_convention": "Face the rear while keeping the physical up direction of the current display orientation."
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "04": {
+      "definition_name": "iPadPro13M5_04",
+      "status": "defined",
+      "origin": {
+        "rule": "ui_canvas_pixel_grid_top_left_on_screen_plane",
+        "active_bounds_native_m": [
+          0.008195,
+          0.008195,
+          0.207335,
+          0.273385
+        ],
+        "bounds_convention": "left, top, right, bottom; native-portrait body drawing u right and v down, in metres",
+        "pixel_grid_origin": "outer top-left corner (0,0) of the UI canvas",
+        "pixel_centres": "pixel (i,j) has grid coordinates (i+0.5,j+0.5)",
+        "canvas_rule": "The default is the full active display bounding rectangle. A caller may supply explicit ui_viewport_native_m bounds for an actual UI subviewport."
+      },
+      "axes": {
+        "same_as": "iPadPro13M5_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "pixel_mapping": {
+        "pixel_axes": {
+          "u": "canvas_right",
+          "v": "canvas_down"
+        },
+        "metric_axes": "same as 01; +X right and +Y up",
+        "canvas_size_px": "caller-supplied positive integer width and height for the current UI canvas",
+        "mapping": "The rectangular canvas spans the declared physical viewport; canvas bounds are not safe-area insets or a claim that every corner pixel is visible."
+      }
+    },
+    "11": {
+      "definition_name": "iPadPro13M5_11",
+      "status": "defined",
+      "sensor_role": "rear_main_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "portrait_xy_mm": [
+            93.74,
+            126.76
+          ],
+          "depth_mm": 7.31,
+          "sheet": 2,
+          "source_id": "apple-iPadPro13M5"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.09374,
+          0.12676,
+          -0.00731
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "13": {
+      "definition_name": "iPadPro13M5_13",
+      "status": "role_only",
+      "sensor_role": "lidar",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "portrait_xy_mm": [
+            93.74,
+            114.74
+          ],
+          "depth_mm": null,
+          "sheet": 2,
+          "source_id": "apple-iPadPro13M5"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_xy_m": [
+          0.09374,
+          0.11474
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "unresolved",
+      "unresolved_reason": "Exterior surface depth is not registered."
+    },
+    "15": {
+      "definition_name": "iPadPro13M5_15",
+      "status": "role_only",
+      "sensor_role": "rear_flash",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "portrait_xy_mm": [
+            80.95,
+            120.75
+          ],
+          "depth_mm": null,
+          "sheet": 2,
+          "source_id": "apple-iPadPro13M5"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_xy_m": [
+          0.08095,
+          0.12075
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "unresolved",
+      "unresolved_reason": "Exterior surface depth is not registered."
+    },
+    "14": {
+      "definition_name": "iPadPro13M5_14",
+      "status": "defined",
+      "sensor_role": "front_camera",
+      "geometry_scope": "front_cover_glass_reference",
+      "origin": {
+        "rule": "front_camera_cover_region_center",
+        "source_feature": {
+          "front_uv_mm": [
+            210.82,
+            132.14
+          ],
+          "depth_mm": 0,
+          "sheet": 1,
+          "feature": "FCAM keepout centre on front cover glass; landscape edge",
+          "source_id": "apple-iPadPro13M5"
+        },
+        "surface": "front cover-glass datum",
+        "position_in_portrait_01_m": [
+          0.103055,
+          0.00865,
+          0.0
+        ]
+      },
+      "axes": {
+        "same_as": "iPadPro13M5_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    }
+  },
+  "notes": [
+    "LiDAR and flash in-plane centres are verified; their exterior surface depths require an additional source measurement."
+  ],
+  "source_kind": "engineering_drawing",
+  "chip": "M5",
+  "apple_model_name": "iPad Pro 13-inch (M5)",
+  "screen_size_inches": 13.0
+}
