@@ -13,7 +13,7 @@ from numbers import Integral
 import re
 from typing import Iterable, Mapping
 
-from .catalog import UnknownDefinitionError, get_model
+from .catalog import UnknownDefinitionError, _FULL_NAME_PATTERN, _PRIME_ALIASES, get_model
 from .geometry import Transform, Vector3, finite_number
 from .graph import UnknownTransformError
 from .profile import Orientation
@@ -27,9 +27,7 @@ class MissingFrameParameterError(UnknownTransformError):
     """A geometric frame needs an explicit dimension or calibrated transform."""
 
 
-_PRIMES = str.maketrans({"′": "'", "″": "''", "‴": "'''"})
 _SHORT_NAME = re.compile(r"[0-9]{2}'{0,3}", re.ASCII)
-_FULL_NAME = re.compile(r"([A-Za-z][A-Za-z0-9]*)_([0-9]{2}'{0,3})", re.ASCII)
 
 
 @dataclass(frozen=True)
@@ -185,14 +183,14 @@ class DeviceFrames:
     def _definition(self, name: str) -> tuple[str, dict]:
         if not isinstance(name, str):
             raise ValueError("frame must be a two-digit code or a full canonical definition name")
-        canonical = name.translate(_PRIMES)
+        canonical = name.translate(_PRIME_ALIASES)
         if _SHORT_NAME.fullmatch(canonical):
             code = canonical
         else:
-            match = _FULL_NAME.fullmatch(canonical)
+            match = _FULL_NAME_PATTERN.fullmatch(canonical)
             if match is None:
                 raise ValueError("frame must be a two-digit code or a full canonical definition name")
-            model_key, code = match.groups()
+            model_key, code, _ = match.groups()
             if model_key != self.model_key:
                 raise ValueError(f"frame belongs to model {model_key!r}, expected {self.model_key!r}")
         definition = self._model["frame_definitions"].get(code)
@@ -352,10 +350,10 @@ def resolve_frame(
     """Resolve a full definition name without inferring any live world pose."""
     if not isinstance(name, str):
         raise ValueError("name must be a full canonical definition name")
-    match = _FULL_NAME.fullmatch(name.translate(_PRIMES))
+    match = _FULL_NAME_PATTERN.fullmatch(name.translate(_PRIME_ALIASES))
     if match is None:
         raise ValueError("name must be a full canonical definition name")
-    model_key, _ = match.groups()
+    model_key = match[1]
     return DeviceFrames(
         model_key, orientation=orientation, revision=revision,
         screen_to_back_m=screen_to_back_m, T_01_from_00=T_01_from_00,

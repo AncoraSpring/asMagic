@@ -44,3 +44,16 @@ jobs:
         run: |
           python -m build
           python -m twine check dist/*
+
+  swift:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shared device catalog resources
+        run: |
+          for model in swift/Sources/asDevice/Models/*.json; do
+            cmp "$model" "src/asmagic/Device/data/models/${model##*/}" || exit 1
+          done
+      - name: Test Swift package
+        run: swift test

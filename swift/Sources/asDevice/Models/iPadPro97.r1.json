@@ -1,0 +1,327 @@
+{
+  "schema_version": "0.1",
+  "spec_version": "0.1-draft",
+  "model_key": "iPadPro97",
+  "display_name": "iPad Pro 9.7-inch",
+  "definition_revision": 1,
+  "unit": "m",
+  "measurement_status": "nominal",
+  "default_orientation": "landscape_left",
+  "coordinate_rule_provenance": {
+    "publisher": "asDevice project",
+    "spec_version": "0.1-draft",
+    "definition_revision": 1,
+    "repository_documents": [
+      "docs/standard.md",
+      "docs/model-reference.md"
+    ],
+    "scope": "asDevice defines datums and right-handed axes; Apple supplies nominal source dimensions."
+  },
+  "dimensions": {
+    "width_m": 0.16947,
+    "height_m": 0.24,
+    "body_thickness_m": 0.0061,
+    "screen_to_back_m": 0.0061,
+    "display_active_width_m": 0.15371,
+    "display_active_height_m": 0.20311
+  },
+  "dimension_provenance": {
+    "width_m": {
+      "source_id": "apple-iPadPro97",
+      "locator": "Apple 2018-11-07, printed page 132: overall width/height, SYSTEM THICKNESS",
+      "source_value": "169.47",
+      "source_unit": "mm"
+    },
+    "height_m": {
+      "source_id": "apple-iPadPro97",
+      "locator": "Apple 2018-11-07, printed page 132: overall width/height, SYSTEM THICKNESS",
+      "source_value": "240.0",
+      "source_unit": "mm"
+    },
+    "body_thickness_m": {
+      "source_id": "apple-iPadPro97",
+      "locator": "Apple 2018-11-07, printed page 132: overall width/height, SYSTEM THICKNESS",
+      "source_value": "6.1",
+      "source_unit": "mm"
+    },
+    "screen_to_back_m": {
+      "source_id": "apple-iPadPro97",
+      "locator": "Apple 2018-11-07, printed page 132: overall width/height, SYSTEM THICKNESS",
+      "source_value": "6.1",
+      "source_unit": "mm",
+      "datum_rule": "asDevice adopts the nominal body thickness as the separation of central front-glass and rear-body datums; protrusions excluded."
+    },
+    "display_active_width_m": {
+      "source_id": "apple-iPadPro97",
+      "locator": "printed page 132: DISPLAY ACTIVE AREA bounding rectangle",
+      "source_value": "153.71",
+      "source_unit": "mm"
+    },
+    "display_active_height_m": {
+      "source_id": "apple-iPadPro97",
+      "locator": "printed page 132: DISPLAY ACTIVE AREA bounding rectangle",
+      "source_value": "203.11",
+      "source_unit": "mm"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "apple-iPadPro97",
+      "publisher": "Apple Inc.",
+      "title": "iPad Pro 9.7-inch dimensional drawings",
+      "url": "https://www.bluetooth.com/wp-content/uploads/attachments/BluetoothDesignGuidelines.pdf#page=132",
+      "sha256": "eb5d66af0c39edf2676332a2551f034d98db345c87a8cef1cbb9764efea37a33",
+      "accessed_date": "2026-11-24"
+    }
+  ],
+  "frame_definitions": {
+    "00": {
+      "definition_name": "iPadPro97_00",
+      "status": "contextual",
+      "origin": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPadPro97_01"
+      },
+      "axes": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPadPro97_01"
+      },
+      "required_parameters": [
+        "device_id",
+        "reference_mode"
+      ]
+    },
+    "01": {
+      "definition_name": "iPadPro97_01",
+      "status": "defined",
+      "origin": {
+        "rule": "body_bounding_rectangle_center_on_screen_surface",
+        "portrait_top_left_uv_m": [
+          0.084735,
+          0.12
+        ],
+        "position_in_self_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "screen_plane": "nominal central exterior front cover-glass tangent plane, without an added protector",
+        "derivation": "u=width_m/2, v=height_m/2; u right and v down are 2D drawing distances, not a second 3D rigid frame"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_up",
+        "z": "screen_outward"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "extrinsics_to_other_frames": "not_implied"
+    },
+    "02": {
+      "definition_name": "iPadPro97_02",
+      "status": "defined",
+      "origin": {
+        "same_as": "iPadPro97_01"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_down",
+        "z": "screen_inward"
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "03": {
+      "definition_name": "iPadPro97_03",
+      "status": "defined",
+      "origin": {
+        "rule": "back_datum_center",
+        "back_plane": "nominal rear-body support plane; camera plateau and rings excluded"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "view_convention": "Face the rear while keeping the physical up direction of the current display orientation."
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "04": {
+      "definition_name": "iPadPro97_04",
+      "status": "role_only",
+      "origin": null,
+      "axes": {
+        "same_as": "iPadPro97_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "verified_ui_bounds"
+      ],
+      "unresolved_reason": "Physical active-display bounds are not registered for this profile."
+    },
+    "11": {
+      "definition_name": "iPadPro97_11",
+      "status": "defined",
+      "sensor_role": "rear_main_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            11.63,
+            11.64
+          ],
+          "depth_mm": 7.21,
+          "page": 132,
+          "source_id": "apple-iPadPro97"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.073105,
+          0.10836,
+          -0.00721
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "14": {
+      "definition_name": "iPadPro97_14",
+      "status": "defined",
+      "sensor_role": "front_camera",
+      "geometry_scope": "front_cover_glass_reference",
+      "origin": {
+        "rule": "front_camera_cover_region_center",
+        "source_feature": {
+          "front_uv_mm": [
+            84.74,
+            11.07
+          ],
+          "depth_mm": 0,
+          "page": 132,
+          "feature": "FRONT CAMERA keepout centre on front glass",
+          "source_id": "apple-iPadPro97"
+        },
+        "surface": "front cover-glass datum",
+        "position_in_portrait_01_m": [
+          5e-06,
+          0.10893,
+          0.0
+        ]
+      },
+      "axes": {
+        "same_as": "iPadPro97_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "15": {
+      "definition_name": "iPadPro97_15",
+      "status": "role_only",
+      "sensor_role": "rear_flash",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            11.63,
+            20.09
+          ],
+          "depth_mm": null,
+          "page": 132,
+          "source_id": "apple-iPadPro97"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_xy_m": [
+          0.073105,
+          0.09991
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "unresolved",
+      "unresolved_reason": "Exterior surface depth is not registered."
+    }
+  },
+  "notes": [
+    "Apple Accessory Design Guidelines, 2018-11-07; archived by Bluetooth SIG. Source values retain the engineering drawing precision.",
+    "Active-area size is registered; the physical UI-canvas bounds await a fully dimensioned offset."
+  ],
+  "source_kind": "archived_engineering_drawing"
+}

@@ -1,0 +1,512 @@
+{
+  "schema_version": "0.1",
+  "spec_version": "0.1-draft",
+  "model_key": "iPhone16Pro",
+  "display_name": "iPhone 16 Pro",
+  "definition_revision": 1,
+  "unit": "m",
+  "measurement_status": "nominal",
+  "default_orientation": "landscape_left",
+  "coordinate_rule_provenance": {
+    "publisher": "asDevice project",
+    "spec_version": "0.1-draft",
+    "definition_revision": 1,
+    "repository_documents": [
+      "docs/standard.md",
+      "docs/model-reference.md"
+    ],
+    "scope": "asDevice defines datums and right-handed axes; Apple supplies nominal source dimensions."
+  },
+  "dimensions": {
+    "width_m": 0.07145,
+    "height_m": 0.14961,
+    "body_thickness_m": 0.00825,
+    "screen_to_back_m": 0.00825,
+    "display_active_width_m": 0.06657,
+    "display_active_height_m": 0.14479
+  },
+  "dimension_provenance": {
+    "width_m": {
+      "source_id": "apple-iPhone16Pro",
+      "locator": "sheet 1: PRODUCT WIDTH, PRODUCT LENGTH, PRODUCT THICKNESS",
+      "source_value": "71.45",
+      "source_unit": "mm"
+    },
+    "height_m": {
+      "source_id": "apple-iPhone16Pro",
+      "locator": "sheet 1: PRODUCT WIDTH, PRODUCT LENGTH, PRODUCT THICKNESS",
+      "source_value": "149.61",
+      "source_unit": "mm"
+    },
+    "body_thickness_m": {
+      "source_id": "apple-iPhone16Pro",
+      "locator": "sheet 1: PRODUCT WIDTH, PRODUCT LENGTH, PRODUCT THICKNESS",
+      "source_value": "8.25",
+      "source_unit": "mm"
+    },
+    "screen_to_back_m": {
+      "source_id": "apple-iPhone16Pro",
+      "locator": "sheet 1: PRODUCT WIDTH, PRODUCT LENGTH, PRODUCT THICKNESS",
+      "source_value": "8.25",
+      "source_unit": "mm",
+      "datum_rule": "asDevice adopts the nominal body thickness as the separation of central front-glass and rear-body datums; protrusions excluded."
+    },
+    "display_active_width_m": {
+      "source_id": "apple-iPhone16Pro",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA width/length; centred bounding rectangle",
+      "source_value": "66.57",
+      "source_unit": "mm"
+    },
+    "display_active_height_m": {
+      "source_id": "apple-iPhone16Pro",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA width/length; centred bounding rectangle",
+      "source_value": "144.79",
+      "source_unit": "mm"
+    },
+    "display_active_bounds_native_m": {
+      "source_id": "apple-iPhone16Pro",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA width/length; centred bounding rectangle",
+      "bounds_native_mm": [
+        2.44,
+        2.41,
+        69.00999999999999,
+        147.2
+      ],
+      "derivation": "centred nominal active-area bounding rectangle; independently rounded labels may differ by 0.005 mm"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "apple-iPhone16Pro",
+      "publisher": "Apple Inc.",
+      "title": "iPhone 16 Pro dimensional drawings",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-16-pro.pdf",
+      "sha256": "c6def4f23a9916c71e413f49abca686a2719657ec6cf99253eb8be09f3a6bef8",
+      "accessed_date": "2026-11-24"
+    }
+  ],
+  "frame_definitions": {
+    "00": {
+      "definition_name": "iPhone16Pro_00",
+      "status": "contextual",
+      "origin": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPhone16Pro_01"
+      },
+      "axes": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPhone16Pro_01"
+      },
+      "required_parameters": [
+        "device_id",
+        "reference_mode"
+      ]
+    },
+    "01": {
+      "definition_name": "iPhone16Pro_01",
+      "status": "defined",
+      "origin": {
+        "rule": "body_bounding_rectangle_center_on_screen_surface",
+        "portrait_top_left_uv_m": [
+          0.035725,
+          0.074805
+        ],
+        "position_in_self_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "screen_plane": "nominal central exterior front cover-glass tangent plane, without an added protector",
+        "derivation": "u=width_m/2, v=height_m/2; u right and v down are 2D drawing distances, not a second 3D rigid frame"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_up",
+        "z": "screen_outward"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "extrinsics_to_other_frames": "not_implied"
+    },
+    "02": {
+      "definition_name": "iPhone16Pro_02",
+      "status": "defined",
+      "origin": {
+        "same_as": "iPhone16Pro_01"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_down",
+        "z": "screen_inward"
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "03": {
+      "definition_name": "iPhone16Pro_03",
+      "status": "defined",
+      "origin": {
+        "rule": "back_datum_center",
+        "back_plane": "nominal rear-body support plane; camera plateau and rings excluded"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "view_convention": "Face the rear while keeping the physical up direction of the current display orientation."
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "04": {
+      "definition_name": "iPhone16Pro_04",
+      "status": "defined",
+      "origin": {
+        "rule": "ui_canvas_pixel_grid_top_left_on_screen_plane",
+        "active_bounds_native_m": [
+          0.00244,
+          0.00241,
+          0.06901,
+          0.1472
+        ],
+        "bounds_convention": "left, top, right, bottom; native-portrait body drawing u right and v down, in metres",
+        "pixel_grid_origin": "outer top-left corner (0,0) of the UI canvas",
+        "pixel_centres": "pixel (i,j) has grid coordinates (i+0.5,j+0.5)",
+        "canvas_rule": "The default is the full active display bounding rectangle. A caller may supply explicit ui_viewport_native_m bounds for an actual UI subviewport."
+      },
+      "axes": {
+        "same_as": "iPhone16Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "pixel_mapping": {
+        "pixel_axes": {
+          "u": "canvas_right",
+          "v": "canvas_down"
+        },
+        "metric_axes": "same as 01; +X right and +Y up",
+        "canvas_size_px": "caller-supplied positive integer width and height for the current UI canvas",
+        "mapping": "The rectangular canvas spans the declared physical viewport; canvas bounds are not safe-area insets or a claim that every corner pixel is visible."
+      }
+    },
+    "11": {
+      "definition_name": "iPhone16Pro_11",
+      "status": "defined",
+      "sensor_role": "rear_main_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            14.17,
+            33.41
+          ],
+          "depth_mm": 12.53,
+          "sheet": 1,
+          "cover_diameter_mm": 16.2,
+          "source_id": "apple-iPhone16Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.021555,
+          0.041395,
+          -0.01253
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "12": {
+      "definition_name": "iPhone16Pro_12",
+      "status": "defined",
+      "sensor_role": "rear_ultrawide_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            14.17,
+            14.17
+          ],
+          "depth_mm": 12.53,
+          "sheet": 1,
+          "cover_diameter_mm": 16.2,
+          "source_id": "apple-iPhone16Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.021555,
+          0.060635,
+          -0.01253
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "16": {
+      "definition_name": "iPhone16Pro_16",
+      "status": "defined",
+      "sensor_role": "rear_telephoto_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            32.16,
+            23.79
+          ],
+          "depth_mm": 12.53,
+          "sheet": 1,
+          "cover_diameter_mm": 16.2,
+          "source_id": "apple-iPhone16Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.003565,
+          0.051015,
+          -0.01253
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "13": {
+      "definition_name": "iPhone16Pro_13",
+      "status": "defined",
+      "sensor_role": "lidar",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            32.16,
+            38.14
+          ],
+          "depth_mm": 10.3,
+          "sheet": 3,
+          "feature": "LiDAR exterior keepout-region centre",
+          "source_id": "apple-iPhone16Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.003565,
+          0.036665,
+          -0.0103
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "15": {
+      "definition_name": "iPhone16Pro_15",
+      "status": "defined",
+      "sensor_role": "rear_flash",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            32.16,
+            10.22
+          ],
+          "depth_mm": 10.3,
+          "sheet": 1,
+          "source_id": "apple-iPhone16Pro"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.003565,
+          0.064585,
+          -0.0103
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "14": {
+      "definition_name": "iPhone16Pro_14",
+      "status": "defined",
+      "sensor_role": "front_camera",
+      "geometry_scope": "front_cover_glass_reference",
+      "origin": {
+        "rule": "front_camera_cover_region_center",
+        "source_feature": {
+          "front_uv_mm": [
+            35.72,
+            7.79
+          ],
+          "depth_mm": 0,
+          "sheet": 3,
+          "feature": "front-camera and forward-sensor keepout region centre on front cover glass",
+          "source_id": "apple-iPhone16Pro"
+        },
+        "surface": "front cover-glass datum",
+        "position_in_portrait_01_m": [
+          -5e-06,
+          0.067015,
+          0.0
+        ]
+      },
+      "axes": {
+        "same_as": "iPhone16Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    }
+  },
+  "notes": [],
+  "source_kind": "engineering_drawing"
+}

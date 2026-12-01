@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0
+
+- Added the `asDevice` Swift package product and an independent Swift source download for local Xcode installation.
+- Included the asDevice 0.3.2 model catalog with rounded iPad Pro keys in both SDKs. Existing model keys remain available.
+
 ## 1.6.0
 
 - Added the `asTriad` Swift package product for RealityKit.

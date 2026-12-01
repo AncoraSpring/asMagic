@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1",
+  "description": "Synthetic cross-language fixtures; no dimensions are verified device measurements.",
+  "profile": {
+    "schema_version": "0.1", "unit": "m", "device_id": "fixture-phone",
+    "model": "Synthetic fixture", "width_m": 0.072, "height_m": 0.150,
+    "screen_to_back_m": 0.008, "orientation": "landscape_left", "measurement_status": "illustrative"
+  },
+  "point_cases": [
+    {"target": "01", "source": "02", "point": [0.01, 0.02, 0.03], "expected": [0.01, -0.02, -0.03]},
+    {"target": "01", "source": "03", "point": [0, 0, 0], "expected": [0, 0, -0.008]},
+    {"target": "01", "source": "03", "point": [0.01, 0.02, 0.03], "expected": [-0.01, 0.02, -0.038]},
+    {"target": "01", "source": "04", "point": [0, 0, 0], "expected": [-0.075, 0.036, 0]}
+  ],
+  "orientation_cases": [
+    {"orientation": "portrait", "display_x_in_portrait": [1, 0, 0]},
+    {"orientation": "portrait_upside_down", "display_x_in_portrait": [-1, 0, 0]},
+    {"orientation": "landscape_left", "display_x_in_portrait": [0, 1, 0]},
+    {"orientation": "landscape_right", "display_x_in_portrait": [0, -1, 0]}
+  ]
+}

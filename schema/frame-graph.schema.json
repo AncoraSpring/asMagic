@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "asDevice frame graph, schema 0.1",
+  "description": "p_target = T_target_from_source p_source, column vectors. Matrices are stored as four rows; R must be orthonormal with det(R)=+1 (checked by SDK). Missing extrinsics are null.",
+  "type": "object",
+  "required": ["schema_version", "unit", "vector_convention", "matrix_layout", "transform_convention", "frames", "transforms"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "unit": {"const": "m"},
+    "vector_convention": {"const": "column"},
+    "matrix_layout": {"const": "rows"},
+    "transform_convention": {"const": "target_from_source"},
+    "frames": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "transforms": {"type": "array", "items": {"$ref": "#/$defs/link"}}
+  },
+  "$defs": {
+    "row": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+    "matrix": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/row"}},
+    "link": {
+      "type": "object",
+      "required": ["target", "source", "status", "matrix"],
+      "properties": {"target": {"type": "string", "minLength": 1}, "source": {"type": "string", "minLength": 1}},
+      "oneOf": [
+        {"properties": {"status": {"const": "unknown"}, "matrix": {"type": "null"}}},
+        {"properties": {"status": {"enum": ["defined", "measured", "nominal", "illustrative"]}, "matrix": {"$ref": "#/$defs/matrix"}}}
+      ]
+    }
+  }
+}

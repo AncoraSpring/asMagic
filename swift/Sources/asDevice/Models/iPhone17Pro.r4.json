@@ -1,0 +1,584 @@
+{
+  "schema_version": "0.1",
+  "spec_version": "0.1-draft",
+  "model_key": "iPhone17Pro",
+  "display_name": "iPhone 17 Pro",
+  "definition_revision": 4,
+  "unit": "m",
+  "measurement_status": "nominal",
+  "default_orientation": "landscape_left",
+  "coordinate_rule_provenance": {
+    "publisher": "asDevice project",
+    "spec_version": "0.1-draft",
+    "definition_revision": 4,
+    "repository_documents": [
+      "docs/naming.md",
+      "docs/standard.md",
+      "docs/models/iphone17pro.md",
+      "docs/cameras.md",
+      "docs/engineering-reference.md"
+    ],
+    "scope": "Coordinate names, origins, datum-plane choices and axis rules are project definitions; Apple supplies the dimensional source facts, not these coordinate conventions."
+  },
+  "dimensions": {
+    "width_m": 0.07185,
+    "height_m": 0.15001,
+    "body_thickness_m": 0.00875,
+    "screen_to_back_m": 0.00875,
+    "display_active_width_m": 0.06657,
+    "display_active_height_m": 0.14473
+  },
+  "dimension_provenance": {
+    "width_m": {
+      "source_id": "apple-iphone17pro-drawing",
+      "sheet": "1 of 4",
+      "label": "PRODUCT WIDTH",
+      "source_value": "71.85",
+      "source_unit": "mm"
+    },
+    "height_m": {
+      "source_id": "apple-iphone17pro-drawing",
+      "sheet": "1 of 4",
+      "label": "PRODUCT LENGTH",
+      "source_value": "150.01",
+      "source_unit": "mm"
+    },
+    "body_thickness_m": {
+      "source_id": "apple-iphone17pro-drawing",
+      "sheet": "1 of 4",
+      "label": "PRODUCT THICKNESS",
+      "source_value": "8.75",
+      "source_unit": "mm"
+    },
+    "screen_to_back_m": {
+      "source_id": "apple-iphone17pro-drawing",
+      "sheet": "1 of 4",
+      "label": "PRODUCT THICKNESS",
+      "source_value": "8.75",
+      "source_unit": "mm",
+      "status": "nominal",
+      "datum_rule": "Revision 2 adopts the nominal rear-body support plane 8.75 mm behind the bare front cover-glass datum; camera plateau and rings excluded."
+    },
+    "display_active_width_m": {
+      "source_id": "apple-iphone17pro-drawing",
+      "sheet": "1 of 4",
+      "source_unit": "mm",
+      "label": "DISPLAY ACTIVE AREA width",
+      "source_value": "66.57"
+    },
+    "display_active_height_m": {
+      "source_id": "apple-iphone17pro-drawing",
+      "sheet": "1 of 4",
+      "source_unit": "mm",
+      "label": "DISPLAY ACTIVE AREA length",
+      "source_value": "144.73"
+    },
+    "display_active_bounds_native_m": {
+      "source_id": "apple-iphone17pro-drawing",
+      "sheet": "1 of 4",
+      "source_unit": "mm",
+      "label": "2.64 ALL AROUND EXTERIOR OF HOUSING TO DISPLAY ACTIVE AREA",
+      "source_value": "2.64",
+      "bounds_native_mm": [
+        2.64,
+        2.64,
+        69.21,
+        147.37
+      ],
+      "derivation": "left=top=2.64; right=71.85-2.64=69.21; bottom=150.01-2.64=147.37"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "apple-accessory-design-guide",
+      "publisher": "Apple Inc.",
+      "title": "Accessory Design Guidelines for Apple Devices",
+      "release": "R32 Update 1",
+      "document_date": "2026-10-30",
+      "locator": "Section 1.1 Dimensional Drawings, printed page 18",
+      "url": "https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+      "sha256": "d94721a5c78039ec813a897027754fb42ed3d21890d6f1c2af3c02854aafd81e",
+      "accessed_date": "2026-11-16"
+    },
+    {
+      "source_id": "apple-iphone17pro-drawing",
+      "publisher": "Apple Inc.",
+      "title": "iPhone 17 Pro Dimensional Drawings",
+      "document_date": "2025-09-09",
+      "copyright_year": 2026,
+      "pdf_page": 2,
+      "drawing_sheet": "1 of 4",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17-pro.pdf",
+      "sha256": "4bfe2cc77b06a34d4802455b9a2fd0d752d96b33c1dcb80f9326dfe00b7acf9e",
+      "accessed_date": "2026-11-16"
+    }
+  ],
+  "frame_definitions": {
+    "00": {
+      "definition_name": "iPhone17Pro_00",
+      "status": "contextual",
+      "origin": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPhone17Pro_01"
+      },
+      "axes": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPhone17Pro_01"
+      },
+      "required_parameters": [
+        "device_id",
+        "reference_mode"
+      ]
+    },
+    "01": {
+      "definition_name": "iPhone17Pro_01",
+      "status": "defined",
+      "origin": {
+        "rule": "body_bounding_rectangle_center_on_screen_surface",
+        "portrait_top_left_uv_m": [
+          0.035925,
+          0.075005
+        ],
+        "position_in_self_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "screen_plane": "nominal central exterior front cover-glass tangent plane, without an added protector",
+        "derivation": "u=width_m/2, v=height_m/2; u right and v down are 2D drawing distances, not a second 3D rigid frame"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_up",
+        "z": "screen_outward"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "extrinsics_to_other_frames": "not_implied"
+    },
+    "02": {
+      "definition_name": "iPhone17Pro_02",
+      "status": "defined",
+      "origin": {
+        "same_as": "iPhone17Pro_01"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_down",
+        "z": "screen_inward"
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "03": {
+      "definition_name": "iPhone17Pro_03",
+      "status": "defined",
+      "origin": {
+        "rule": "back_datum_center",
+        "back_plane": "nominal rear-body support plane; camera plateau and rings excluded"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "view_convention": "Face the rear while keeping the physical up direction of the current display orientation."
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "04": {
+      "definition_name": "iPhone17Pro_04",
+      "status": "defined",
+      "origin": {
+        "rule": "ui_canvas_pixel_grid_top_left_on_screen_plane",
+        "active_bounds_native_m": [
+          0.00264,
+          0.00264,
+          0.06921,
+          0.14737
+        ],
+        "bounds_convention": "left, top, right, bottom; native-portrait body drawing u right and v down, in metres",
+        "pixel_grid_origin": "outer top-left corner (0,0) of the UI canvas",
+        "pixel_centres": "pixel (i,j) has grid coordinates (i+0.5,j+0.5)",
+        "canvas_rule": "The default is the full active display bounding rectangle. A caller may supply explicit ui_viewport_native_m bounds for an actual UI subviewport."
+      },
+      "axes": {
+        "same_as": "iPhone17Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "pixel_mapping": {
+        "pixel_axes": {
+          "u": "canvas_right",
+          "v": "canvas_down"
+        },
+        "metric_axes": "same as 01; +X right and +Y up",
+        "canvas_size_px": "caller-supplied positive integer width and height for the current UI canvas",
+        "mapping": "The rectangular canvas spans the declared physical viewport; canvas bounds are not safe-area insets or a claim that every corner pixel is visible."
+      }
+    },
+    "11": {
+      "definition_name": "iPhone17Pro_11",
+      "status": "defined",
+      "sensor_role": "rear_main_camera",
+      "geometry_scope": "projected_external_component_reference",
+      "origin": {
+        "rule": "component_reference_center_projected_onto_screen_plane",
+        "position_in_portrait_01_m": [
+          0.021555,
+          0.041395,
+          0
+        ],
+        "projection_direction": "screen_normal",
+        "source_feature": {
+          "view": "rear",
+          "u_mm": 14.37,
+          "v_mm": 33.61,
+          "feature": "REAR CAMERA 2",
+          "sheet": "1 of 4",
+          "role_registration": "asDevice assigns this mechanical aperture to the main-camera reference; mapping inferred from sheet 3 keepout angles, not a labelled optical calibration."
+        }
+      },
+      "axes": {
+        "same_as": "iPhone17Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal",
+      "optical_transform_status": "not_implied"
+    },
+    "12": {
+      "definition_name": "iPhone17Pro_12",
+      "status": "defined",
+      "sensor_role": "rear_ultrawide_camera",
+      "geometry_scope": "projected_external_component_reference",
+      "origin": {
+        "rule": "component_reference_center_projected_onto_screen_plane",
+        "position_in_portrait_01_m": [
+          0.021555,
+          0.060635,
+          0
+        ],
+        "projection_direction": "screen_normal",
+        "source_feature": {
+          "view": "rear",
+          "u_mm": 14.37,
+          "v_mm": 14.37,
+          "feature": "REAR CAMERA 1",
+          "sheet": "1 of 4",
+          "role_registration": "asDevice assigns this mechanical aperture to the ultrawide reference; mapping inferred from sheet 3 keepout angles, not a labelled optical calibration."
+        }
+      },
+      "axes": {
+        "same_as": "iPhone17Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal",
+      "optical_transform_status": "not_implied"
+    },
+    "13": {
+      "definition_name": "iPhone17Pro_13",
+      "status": "defined",
+      "sensor_role": "lidar",
+      "geometry_scope": "projected_external_component_reference",
+      "origin": {
+        "rule": "component_reference_center_projected_onto_screen_plane",
+        "position_in_portrait_01_m": [
+          -0.022105,
+          0.040845,
+          0
+        ],
+        "projection_direction": "screen_normal",
+        "source_feature": {
+          "view": "rear",
+          "u_mm": 58.03,
+          "v_mm": 34.16,
+          "feature": "REAR SENSOR",
+          "sheet": "1 of 4"
+        }
+      },
+      "axes": {
+        "same_as": "iPhone17Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal",
+      "optical_transform_status": "not_implied"
+    },
+    "14": {
+      "definition_name": "iPhone17Pro_14",
+      "status": "defined",
+      "sensor_role": "front_camera",
+      "geometry_scope": "projected_external_component_reference",
+      "origin": {
+        "rule": "component_reference_center_projected_onto_screen_plane",
+        "position_in_portrait_01_m": [
+          1.5e-05,
+          0.067015,
+          0
+        ],
+        "projection_direction": "screen_normal",
+        "source_feature": {
+          "view": "front",
+          "u_mm": 35.94,
+          "v_mm": 7.99,
+          "feature": "FRONT CAMERA KEEPOUT rectangle centre",
+          "sheet": "3 of 4",
+          "derivation": "u = 26.07 + 19.74/2 = 35.94; v = 7.99; not the RGB aperture or optical centre"
+        }
+      },
+      "axes": {
+        "same_as": "iPhone17Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal",
+      "optical_transform_status": "not_implied"
+    },
+    "11'": {
+      "definition_name": "iPhone17Pro_11'",
+      "status": "reserved",
+      "origin": null,
+      "axes": null,
+      "required_parameters": []
+    },
+    "11''": {
+      "definition_name": "iPhone17Pro_11''",
+      "status": "reserved",
+      "origin": null,
+      "axes": null,
+      "required_parameters": []
+    },
+    "12'": {
+      "definition_name": "iPhone17Pro_12'",
+      "status": "reserved",
+      "origin": null,
+      "axes": null,
+      "required_parameters": []
+    },
+    "12''": {
+      "definition_name": "iPhone17Pro_12''",
+      "status": "reserved",
+      "origin": null,
+      "axes": null,
+      "required_parameters": []
+    },
+    "13'": {
+      "definition_name": "iPhone17Pro_13'",
+      "status": "reserved",
+      "origin": null,
+      "axes": null,
+      "required_parameters": []
+    },
+    "13''": {
+      "definition_name": "iPhone17Pro_13''",
+      "status": "reserved",
+      "origin": null,
+      "axes": null,
+      "required_parameters": []
+    },
+    "13'''": {
+      "definition_name": "iPhone17Pro_13'''",
+      "status": "reserved",
+      "origin": null,
+      "axes": null,
+      "required_parameters": [
+        "depth_reference_model"
+      ]
+    },
+    "14'": {
+      "definition_name": "iPhone17Pro_14'",
+      "status": "reserved",
+      "origin": null,
+      "axes": null,
+      "required_parameters": []
+    },
+    "14''": {
+      "definition_name": "iPhone17Pro_14''",
+      "status": "reserved",
+      "origin": null,
+      "axes": null,
+      "required_parameters": []
+    },
+    "11'''": {
+      "definition_name": "iPhone17Pro_11'''",
+      "status": "defined",
+      "geometry_scope": "abstract_optical_convention",
+      "origin": {
+        "rule": "ideal_projection_center",
+        "position_in_01_m": null,
+        "position_in_11_m": null
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "image_right",
+        "y": "image_down",
+        "z": "optical_forward"
+      },
+      "required_parameters": [
+        "camera_model"
+      ],
+      "extrinsics_to_other_frames": "unknown"
+    },
+    "12'''": {
+      "definition_name": "iPhone17Pro_12'''",
+      "status": "defined",
+      "geometry_scope": "abstract_optical_convention",
+      "origin": {
+        "rule": "ideal_projection_center_of_declared_camera_model",
+        "position_in_01_m": null,
+        "position_in_12_m": null
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "image_right",
+        "y": "image_down",
+        "z": "optical_forward"
+      },
+      "required_parameters": [
+        "camera_model"
+      ],
+      "extrinsics_to_other_frames": "unknown"
+    },
+    "14'''": {
+      "definition_name": "iPhone17Pro_14'''",
+      "status": "defined",
+      "geometry_scope": "abstract_optical_convention",
+      "origin": {
+        "rule": "ideal_projection_center",
+        "position_in_01_m": null,
+        "position_in_14_m": null
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "image_right",
+        "y": "image_down",
+        "z": "optical_forward"
+      },
+      "required_parameters": [
+        "camera_model"
+      ],
+      "extrinsics_to_other_frames": "unknown"
+    },
+    "15": {
+      "definition_name": "iPhone17Pro_15",
+      "status": "defined",
+      "sensor_role": "rear_flash",
+      "geometry_scope": "projected_external_component_reference",
+      "origin": {
+        "rule": "component_reference_center_projected_onto_screen_plane",
+        "position_in_portrait_01_m": [
+          -0.022105,
+          0.061185,
+          0
+        ],
+        "projection_direction": "screen_normal",
+        "source_feature": {
+          "view": "rear",
+          "u_mm": 58.03,
+          "v_mm": 13.82,
+          "feature": "FLASH",
+          "sheet": "1 of 4"
+        }
+      },
+      "axes": {
+        "same_as": "iPhone17Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal",
+      "optical_transform_status": "not_implied"
+    },
+    "16": {
+      "definition_name": "iPhone17Pro_16",
+      "status": "defined",
+      "sensor_role": "rear_telephoto_camera",
+      "geometry_scope": "projected_external_component_reference",
+      "origin": {
+        "rule": "component_reference_center_projected_onto_screen_plane",
+        "position_in_portrait_01_m": [
+          0.003565,
+          0.051015,
+          0
+        ],
+        "projection_direction": "screen_normal",
+        "source_feature": {
+          "view": "rear",
+          "u_mm": 32.36,
+          "v_mm": 23.99,
+          "feature": "REAR CAMERA 3",
+          "sheet": "1 of 4",
+          "role_registration": "asDevice registers REAR CAMERA 3 as the telephoto reference; the mechanical label does not establish optical calibration."
+        }
+      },
+      "axes": {
+        "same_as": "iPhone17Pro_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal",
+      "optical_transform_status": "not_implied"
+    }
+  },
+  "revision_notes": [
+    "Revisions 1 through 3 remain available unchanged.",
+    "03 uses rear-view axes: +X to the right when facing the rear, +Y in the physical display-up direction, and +Z outward from the rear.",
+    "The 03 origin stays on the rear-body support plane, excluding camera protrusions. The other frame definitions are unchanged from revision 3."
+  ],
+  "mechanical_landmarks": {
+    "unit": "mm",
+    "source_id": "apple-iphone17pro-drawing",
+    "portrait_front_center_uv": [
+      35.925,
+      75.005
+    ],
+    "source_camera_role_mapping": "asDevice registration inferred from keepout angles; optical use requires hardware-specific camera identification and calibration.",
+    "dynamic_island": {
+      "center_uv": [
+        35.92,
+        7.99
+      ],
+      "width": 20.76,
+      "height": 6.07,
+      "use": "orientation landmark only; not a camera-origin datum"
+    }
+  }
+}

@@ -14,7 +14,7 @@ from .frames import (
 from .world import DeviceWorld
 from .mujoco import mujoco_body_xml
 
-__version__ = "0.3.1a1"
+__version__ = "0.3.2a1"
 __all__ = [
     "CameraIntrinsics", "DeviceProfile", "FrameGraph", "OpticalRay", "Orientation",
     "Transform", "UnknownTransformError", "device_graph", "frame_id", "mirror_pixel_x",

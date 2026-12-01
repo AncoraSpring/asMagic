@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "asDevice device profile, schema 0.1",
+  "description": "Mechanical lengths in metres; width and height in native portrait orientation. Extra metadata is allowed and is not interpreted as calibration.",
+  "type": "object",
+  "required": ["schema_version", "unit", "device_id", "model", "width_m", "height_m", "screen_to_back_m", "orientation", "measurement_status"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "unit": {"const": "m"},
+    "device_id": {"type": "string", "minLength": 1, "pattern": "^[^:]+$"},
+    "model": {"type": "string", "minLength": 1},
+    "width_m": {"type": "number", "exclusiveMinimum": 0},
+    "height_m": {"type": "number", "exclusiveMinimum": 0},
+    "screen_to_back_m": {"type": "number", "exclusiveMinimum": 0},
+    "orientation": {"enum": ["portrait", "portrait_upside_down", "landscape_left", "landscape_right"]},
+    "measurement_status": {"enum": ["illustrative", "nominal", "measured"]}
+  },
+  "additionalProperties": true
+}

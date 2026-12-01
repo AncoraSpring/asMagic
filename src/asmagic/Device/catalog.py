@@ -50,7 +50,7 @@ def _revision(model_key: str, revision: int | None) -> int:
     return revision
 
 
-_NAME_PATTERN = re.compile(r"([A-Za-z][A-Za-z0-9]*)_([0-9]{2})('{0,3})", re.ASCII)
+_FULL_NAME_PATTERN = re.compile(r"([A-Za-z][A-Za-z0-9]*(?:-[1-9][0-9]*in)?)_([0-9]{2}('{0,3}))", re.ASCII)
 _PRIME_ALIASES = str.maketrans({"′": "'", "″": "''", "‴": "'''"})
 _COMMON_FIELDS = (
     "schema_version", "spec_version", "model_key", "display_name",
@@ -64,14 +64,14 @@ def _name_parts(name: str) -> tuple[str, str, str, int]:
     if not isinstance(name, str):
         raise ValueError("definition name must be a string")
     canonical = name.translate(_PRIME_ALIASES)
-    match = _NAME_PATTERN.fullmatch(canonical)
+    match = _FULL_NAME_PATTERN.fullmatch(canonical)
     if match is None:
         raise ValueError(
             "definition name must match a registered ModelKey_XX identifier; "
             "only Unicode ′, ″ and ‴ are accepted as prime aliases"
         )
-    model_key, frame_code, primes = match.groups()
-    return canonical, model_key, frame_code + primes, len(primes)
+    model_key, coordinate, primes = match.groups()
+    return canonical, model_key, coordinate, len(primes)
 
 
 @lru_cache(maxsize=None)

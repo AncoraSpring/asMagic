@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/AncoraSpring/asMagic/main/schema/device-pose.schema.json",
+  "title": "asDevice pose sample",
+  "description": "Pose of an instance-specific display-oriented frame 01 in a shared tracking coordinate system and session timeline.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "unit",
+    "descriptor",
+    "tracking_space_id",
+    "timestamp_seconds",
+    "tracking_from_01"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "unit": {
+      "const": "m"
+    },
+    "descriptor": {
+      "$ref": "#/$defs/descriptor"
+    },
+    "tracking_space_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "timestamp_seconds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Seconds on the synchronized timeline associated with tracking_space_id."
+    },
+    "tracking_from_01": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4
+      },
+      "description": "Four rows of a right-handed SE(3) matrix. Column vectors; translation in metres. Libraries validate orthonormal rotation, determinant +1 and bottom row [0,0,0,1]."
+    }
+  },
+  "$defs": {
+    "descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "device_id",
+        "model_key",
+        "definition_revision",
+        "orientation"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1"
+        },
+        "device_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^:]+$"
+        },
+        "model_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9]*(?:-[1-9][0-9]*in)?$"
+        },
+        "definition_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "orientation": {
+          "enum": [
+            "portrait",
+            "portrait_upside_down",
+            "landscape_left",
+            "landscape_right"
+          ]
+        },
+        "ui_viewport_native_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "[left, top, right, bottom], in native portrait body coordinates, metres. Bounds must be finite, ordered and inside the active display."
+        }
+      }
+    }
+  }
+}

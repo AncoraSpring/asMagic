@@ -1,0 +1,471 @@
+{
+  "schema_version": "0.1",
+  "spec_version": "0.1-draft",
+  "model_key": "iPadProM2-13in",
+  "display_name": "iPad Pro 12.9-inch (M2)",
+  "definition_revision": 1,
+  "unit": "m",
+  "measurement_status": "nominal",
+  "default_orientation": "landscape_left",
+  "coordinate_rule_provenance": {
+    "publisher": "asDevice project",
+    "spec_version": "0.1-draft",
+    "definition_revision": 1,
+    "repository_documents": [
+      "docs/standard.md",
+      "docs/model-reference.md"
+    ],
+    "scope": "asDevice defines datums and right-handed axes; Apple supplies nominal source dimensions."
+  },
+  "dimensions": {
+    "width_m": 0.215,
+    "height_m": 0.28066,
+    "body_thickness_m": 0.00644,
+    "screen_to_back_m": 0.00644,
+    "display_active_width_m": 0.19661,
+    "display_active_height_m": 0.26227
+  },
+  "dimension_provenance": {
+    "width_m": {
+      "source_id": "apple-iPadProM2-13in",
+      "locator": "sheets 1, 2: overall width/height, SYSTEM THICKNESS",
+      "source_value": "215.0",
+      "source_unit": "mm"
+    },
+    "height_m": {
+      "source_id": "apple-iPadProM2-13in",
+      "locator": "sheets 1, 2: overall width/height, SYSTEM THICKNESS",
+      "source_value": "280.66",
+      "source_unit": "mm"
+    },
+    "body_thickness_m": {
+      "source_id": "apple-iPadProM2-13in",
+      "locator": "sheets 1, 2: overall width/height, SYSTEM THICKNESS",
+      "source_value": "6.44",
+      "source_unit": "mm"
+    },
+    "screen_to_back_m": {
+      "source_id": "apple-iPadProM2-13in",
+      "locator": "sheets 1, 2: overall width/height, SYSTEM THICKNESS",
+      "source_value": "6.44",
+      "source_unit": "mm",
+      "datum_rule": "asDevice adopts the nominal body thickness as the separation of central front-glass and rear-body datums; protrusions excluded."
+    },
+    "display_active_width_m": {
+      "source_id": "apple-iPadProM2-13in",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA; centred bounding rectangle",
+      "source_value": "196.61",
+      "source_unit": "mm"
+    },
+    "display_active_height_m": {
+      "source_id": "apple-iPadProM2-13in",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA; centred bounding rectangle",
+      "source_value": "262.27",
+      "source_unit": "mm"
+    },
+    "display_active_bounds_native_m": {
+      "source_id": "apple-iPadProM2-13in",
+      "locator": "sheet 1: DISPLAY ACTIVE AREA; centred bounding rectangle",
+      "bounds_native_mm": [
+        9.195,
+        9.195,
+        205.805,
+        271.465
+      ],
+      "derivation": "centred nominal active-area bounding rectangle; independently rounded labels may differ by 0.005 mm"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "apple-iPadProM2-13in",
+      "publisher": "Apple Inc.",
+      "title": "iPad Pro 12.9-inch (M2) dimensional drawings",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-12.9-inch-6th-generation.pdf",
+      "sha256": "29b127cbed00c1154fa124d1f67c407fa53e0d2457c4b3090ce99ece604cfcf6",
+      "accessed_date": "2026-11-24"
+    },
+    {
+      "source_id": "apple-iPadProM2-13in-identity",
+      "publisher": "Apple Inc.",
+      "title": "iPad Pro 12.9-inch (6th generation) technical specifications",
+      "url": "https://support.apple.com/en-us/111841",
+      "sha256": "8d03cba7db142b029b5fffeb3a015fc57aff0a67f2f014886b8f2e5de1e2b846",
+      "accessed_date": "2026-11-24"
+    }
+  ],
+  "frame_definitions": {
+    "00": {
+      "definition_name": "iPadProM2-13in_00",
+      "status": "contextual",
+      "origin": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPadProM2-13in_01"
+      },
+      "axes": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPadProM2-13in_01"
+      },
+      "required_parameters": [
+        "device_id",
+        "reference_mode"
+      ]
+    },
+    "01": {
+      "definition_name": "iPadProM2-13in_01",
+      "status": "defined",
+      "origin": {
+        "rule": "body_bounding_rectangle_center_on_screen_surface",
+        "portrait_top_left_uv_m": [
+          0.1075,
+          0.14033
+        ],
+        "position_in_self_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "screen_plane": "nominal central exterior front cover-glass tangent plane, without an added protector",
+        "derivation": "u=width_m/2, v=height_m/2; u right and v down are 2D drawing distances, not a second 3D rigid frame"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_up",
+        "z": "screen_outward"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "extrinsics_to_other_frames": "not_implied"
+    },
+    "02": {
+      "definition_name": "iPadProM2-13in_02",
+      "status": "defined",
+      "origin": {
+        "same_as": "iPadProM2-13in_01"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_down",
+        "z": "screen_inward"
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "03": {
+      "definition_name": "iPadProM2-13in_03",
+      "status": "defined",
+      "origin": {
+        "rule": "back_datum_center",
+        "back_plane": "nominal rear-body support plane; camera plateau and rings excluded"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "view_convention": "Face the rear while keeping the physical up direction of the current display orientation."
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "04": {
+      "definition_name": "iPadProM2-13in_04",
+      "status": "defined",
+      "origin": {
+        "rule": "ui_canvas_pixel_grid_top_left_on_screen_plane",
+        "active_bounds_native_m": [
+          0.009195,
+          0.009195,
+          0.205805,
+          0.271465
+        ],
+        "bounds_convention": "left, top, right, bottom; native-portrait body drawing u right and v down, in metres",
+        "pixel_grid_origin": "outer top-left corner (0,0) of the UI canvas",
+        "pixel_centres": "pixel (i,j) has grid coordinates (i+0.5,j+0.5)",
+        "canvas_rule": "The default is the full active display bounding rectangle. A caller may supply explicit ui_viewport_native_m bounds for an actual UI subviewport."
+      },
+      "axes": {
+        "same_as": "iPadProM2-13in_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "pixel_mapping": {
+        "pixel_axes": {
+          "u": "canvas_right",
+          "v": "canvas_down"
+        },
+        "metric_axes": "same as 01; +X right and +Y up",
+        "canvas_size_px": "caller-supplied positive integer width and height for the current UI canvas",
+        "mapping": "The rectangular canvas spans the declared physical viewport; canvas bounds are not safe-area insets or a claim that every corner pixel is visible."
+      }
+    },
+    "11": {
+      "definition_name": "iPadProM2-13in_11",
+      "status": "defined",
+      "sensor_role": "rear_main_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "portrait_xy_mm": [
+            94.38,
+            115.19
+          ],
+          "depth_mm": 8.51,
+          "sheet": 2,
+          "source_id": "apple-iPadProM2-13in"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.09438,
+          0.11519,
+          -0.00851
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "12": {
+      "definition_name": "iPadProM2-13in_12",
+      "status": "defined",
+      "sensor_role": "rear_ultrawide_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "portrait_xy_mm": [
+            94.38,
+            127.21
+          ],
+          "depth_mm": 8.51,
+          "sheet": 2,
+          "source_id": "apple-iPadProM2-13in"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.09438,
+          0.12721,
+          -0.00851
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "13": {
+      "definition_name": "iPadProM2-13in_13",
+      "status": "defined",
+      "sensor_role": "lidar",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "portrait_xy_mm": [
+            81.88,
+            121.2
+          ],
+          "depth_mm": 8.14,
+          "sheet": 2,
+          "source_id": "apple-iPadProM2-13in"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.08188,
+          0.1212,
+          -0.00814
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "15": {
+      "definition_name": "iPadProM2-13in_15",
+      "status": "role_only",
+      "sensor_role": "rear_flash",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "portrait_xy_mm": [
+            81.59,
+            129.31
+          ],
+          "depth_mm": null,
+          "sheet": 2,
+          "source_id": "apple-iPadProM2-13in"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_xy_m": [
+          0.08159,
+          0.12931
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "unresolved",
+      "unresolved_reason": "Exterior surface depth is not registered."
+    },
+    "14": {
+      "definition_name": "iPadProM2-13in_14",
+      "status": "defined",
+      "sensor_role": "front_camera",
+      "geometry_scope": "front_cover_glass_reference",
+      "origin": {
+        "rule": "front_camera_cover_region_center",
+        "source_feature": {
+          "front_uv_mm": [
+            107.5,
+            4.13
+          ],
+          "depth_mm": 0,
+          "sheet": 1,
+          "feature": "FRONT CAMERA keepout centre on front cover glass",
+          "source_id": "apple-iPadProM2-13in"
+        },
+        "surface": "front cover-glass datum",
+        "position_in_portrait_01_m": [
+          0.0,
+          0.1362,
+          0.0
+        ]
+      },
+      "axes": {
+        "same_as": "iPadProM2-13in_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    }
+  },
+  "notes": [
+    "13 references the shared exterior LiDAR sapphire aperture; the two internal IR elements have distinct centres.",
+    "Flash surface depth is not registered; the in-plane flash centre is available."
+  ],
+  "source_kind": "engineering_drawing",
+  "chip": "M2",
+  "apple_model_name": "iPad Pro 12.9-inch (6th generation)",
+  "screen_size_inches": 12.9
+}

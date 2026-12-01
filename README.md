@@ -1,8 +1,8 @@
 <h1 align="center">
-  <img src="docs/assets/sdk-banner.png" alt="asMagic Python SDK">
+  <img src="docs/assets/sdk-banner.png" alt="asMagic Swift and Python SDK">
 </h1>
 
-<p align="center">Receive live Apple device streams, transform device coordinates, and build geometry for MuJoCo and 3D printing.</p>
+<p align="center">Device coordinates and RealityKit for Swift. Live Apple device streams, simulation geometry, and 3D printing for Python.</p>
 
 <p align="center">
   <a href="https://github.com/AncoraSpring/asMagic/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/AncoraSpring/asMagic/actions/workflows/ci.yml/badge.svg"></a>
@@ -12,12 +12,23 @@
 
 <p align="center"><a href="https://doc.ancoraspring.com/asmagic">Documentation</a></p>
 
+## Swift packages
+
+In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/AncoraSpring/asMagic.git`, and select **Up to Next Major Version** from **1.7.0**. Add the product your target uses.
+
+| Swift product | Use |
+| --- | --- |
+| `asDevice` | Resolve model frames, transform coordinates between devices, and work with shared spaces. |
+| `asTriad` | Place and customize native RGB coordinate frames in RealityKit. |
+
+These products run on iOS 15+, macOS 12+, and visionOS 1+, and require Xcode 15 or later. The [Swift installation guide](swift/README.md) includes SwiftPM and code examples. Download the [Swift-only source package](https://github.com/AncoraSpring/asMagic/releases/download/v1.7.0/asMagic-Swift-1.7.0.zip) to add it locally in Xcode.
+
 ## Quick start
 
-Use Python 3.10 or later and Git. Run the install command in a virtual environment.
+Install the Python SDK in a virtual environment with Python 3.10 or later and Git.
 
 ```bash
-python -m pip install "asmagic @ git+https://github.com/AncoraSpring/asMagic.git@v1.6.0"
+python -m pip install "asmagic @ git+https://github.com/AncoraSpring/asMagic.git@v1.7.0"
 ```
 
 Query a device frame, export RGB axes for MuJoCo, and create a printable calibration cube. This example runs without an iPhone or a graphics window.
@@ -119,23 +130,6 @@ Printable calibration geometry and MuJoCo camera navigation. Cube size is the di
 - Add `ViewCube` to a simulation for click-to-snap views and drag-to-orbit controls. Use `Viewer` to open an MJCF scene or integrate an active MuJoCo model. The `ascube` command also supports orthographic views, PNG screenshots, and headless exports. [MuJoCo integration](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube/simulation) · [Cube quick start](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube/quick-start)
 
 Native MuJoCo views require a desktop OpenGL context. Geometry exports run headlessly.
-
-## Swift packages
-
-Add this repository to Xcode with version **1.6.0** or later and select the **asTriad** product.
-
-```swift
-import asTriad
-
-let frame = try asTriad(size: 20, appearance: .overlay)
-frame.setLabel("Screen 01", subtitle: "World origin")
-anchor.addChild(frame.entity)
-```
-
-| Swift product | Platforms and use |
-| --- | --- |
-| [`asDevice`](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/device-coordinate-standard/swift) | iOS 17+ and macOS 13+. Device frames and shared coordinate spaces. The guide lists the required repository access. |
-| [`asTriad`](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/realitykit) | iOS 15+, macOS 12+, and visionOS 1+. Native RGB coordinate-frame entities for RealityKit. |
 
 ## Contributing
 

@@ -1,0 +1,357 @@
+{
+  "schema_version": "0.1",
+  "spec_version": "0.1-draft",
+  "model_key": "iPadPro11Gen1",
+  "display_name": "iPad Pro 11-inch (1st generation)",
+  "definition_revision": 1,
+  "unit": "m",
+  "measurement_status": "nominal",
+  "default_orientation": "landscape_left",
+  "coordinate_rule_provenance": {
+    "publisher": "asDevice project",
+    "spec_version": "0.1-draft",
+    "definition_revision": 1,
+    "repository_documents": [
+      "docs/standard.md",
+      "docs/model-reference.md"
+    ],
+    "scope": "asDevice defines datums and right-handed axes; Apple supplies nominal source dimensions."
+  },
+  "dimensions": {
+    "width_m": 0.17852,
+    "height_m": 0.24764,
+    "body_thickness_m": 0.005898,
+    "screen_to_back_m": 0.005898,
+    "display_active_width_m": 0.16113,
+    "display_active_height_m": 0.23025
+  },
+  "dimension_provenance": {
+    "width_m": {
+      "source_id": "apple-iPadPro11Gen1",
+      "locator": "Apple 2018-11-07, printed page 118 and 119: overall width/height, SYSTEM THICKNESS",
+      "source_value": "178.52",
+      "source_unit": "mm"
+    },
+    "height_m": {
+      "source_id": "apple-iPadPro11Gen1",
+      "locator": "Apple 2018-11-07, printed page 118 and 119: overall width/height, SYSTEM THICKNESS",
+      "source_value": "247.64",
+      "source_unit": "mm"
+    },
+    "body_thickness_m": {
+      "source_id": "apple-iPadPro11Gen1",
+      "locator": "Apple 2018-11-07, printed page 118 and 119: overall width/height, SYSTEM THICKNESS",
+      "source_value": "5.898",
+      "source_unit": "mm"
+    },
+    "screen_to_back_m": {
+      "source_id": "apple-iPadPro11Gen1",
+      "locator": "Apple 2018-11-07, printed page 118 and 119: overall width/height, SYSTEM THICKNESS",
+      "source_value": "5.898",
+      "source_unit": "mm",
+      "datum_rule": "asDevice adopts the nominal body thickness as the separation of central front-glass and rear-body datums; protrusions excluded."
+    },
+    "display_active_width_m": {
+      "source_id": "apple-iPadPro11Gen1",
+      "locator": "printed page 118: DISPLAY ACTIVE AREA bounding rectangle",
+      "source_value": "161.13",
+      "source_unit": "mm"
+    },
+    "display_active_height_m": {
+      "source_id": "apple-iPadPro11Gen1",
+      "locator": "printed page 118: DISPLAY ACTIVE AREA bounding rectangle",
+      "source_value": "230.25",
+      "source_unit": "mm"
+    },
+    "display_active_bounds_native_m": {
+      "source_id": "apple-iPadPro11Gen1",
+      "locator": "printed page 118: DISPLAY ACTIVE AREA bounding rectangle",
+      "bounds_native_mm": [
+        8.695,
+        8.695,
+        169.825,
+        238.945
+      ],
+      "derivation": "centred nominal active-area bounding rectangle; independently rounded labels may differ by 0.005 mm"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "apple-iPadPro11Gen1",
+      "publisher": "Apple Inc.",
+      "title": "iPad Pro 11-inch (1st generation) dimensional drawings",
+      "url": "https://www.bluetooth.com/wp-content/uploads/attachments/BluetoothDesignGuidelines.pdf#page=118",
+      "sha256": "eb5d66af0c39edf2676332a2551f034d98db345c87a8cef1cbb9764efea37a33",
+      "accessed_date": "2026-11-24"
+    }
+  ],
+  "frame_definitions": {
+    "00": {
+      "definition_name": "iPadPro11Gen1_00",
+      "status": "contextual",
+      "origin": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPadPro11Gen1_01"
+      },
+      "axes": {
+        "rule": "user_or_session_defined",
+        "local_default": "iPadPro11Gen1_01"
+      },
+      "required_parameters": [
+        "device_id",
+        "reference_mode"
+      ]
+    },
+    "01": {
+      "definition_name": "iPadPro11Gen1_01",
+      "status": "defined",
+      "origin": {
+        "rule": "body_bounding_rectangle_center_on_screen_surface",
+        "portrait_top_left_uv_m": [
+          0.08926,
+          0.12382
+        ],
+        "position_in_self_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "screen_plane": "nominal central exterior front cover-glass tangent plane, without an added protector",
+        "derivation": "u=width_m/2, v=height_m/2; u right and v down are 2D drawing distances, not a second 3D rigid frame"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_up",
+        "z": "screen_outward"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "extrinsics_to_other_frames": "not_implied"
+    },
+    "02": {
+      "definition_name": "iPadPro11Gen1_02",
+      "status": "defined",
+      "origin": {
+        "same_as": "iPadPro11Gen1_01"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "display_right",
+        "y": "display_down",
+        "z": "screen_inward"
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "03": {
+      "definition_name": "iPadPro11Gen1_03",
+      "status": "defined",
+      "origin": {
+        "rule": "back_datum_center",
+        "back_plane": "nominal rear-body support plane; camera plateau and rings excluded"
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "view_convention": "Face the rear while keeping the physical up direction of the current display orientation."
+      },
+      "required_parameters": [
+        "orientation"
+      ]
+    },
+    "04": {
+      "definition_name": "iPadPro11Gen1_04",
+      "status": "defined",
+      "origin": {
+        "rule": "ui_canvas_pixel_grid_top_left_on_screen_plane",
+        "active_bounds_native_m": [
+          0.008695,
+          0.008695,
+          0.169825,
+          0.238945
+        ],
+        "bounds_convention": "left, top, right, bottom; native-portrait body drawing u right and v down, in metres",
+        "pixel_grid_origin": "outer top-left corner (0,0) of the UI canvas",
+        "pixel_centres": "pixel (i,j) has grid coordinates (i+0.5,j+0.5)",
+        "canvas_rule": "The default is the full active display bounding rectangle. A caller may supply explicit ui_viewport_native_m bounds for an actual UI subviewport."
+      },
+      "axes": {
+        "same_as": "iPadPro11Gen1_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "pixel_mapping": {
+        "pixel_axes": {
+          "u": "canvas_right",
+          "v": "canvas_down"
+        },
+        "metric_axes": "same as 01; +X right and +Y up",
+        "canvas_size_px": "caller-supplied positive integer width and height for the current UI canvas",
+        "mapping": "The rectangular canvas spans the declared physical viewport; canvas bounds are not safe-area insets or a claim that every corner pixel is visible."
+      }
+    },
+    "11": {
+      "definition_name": "iPadPro11Gen1_11",
+      "status": "defined",
+      "sensor_role": "rear_main_camera",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            12.7,
+            12.7
+          ],
+          "depth_mm": 7.808,
+          "page": 119,
+          "source_id": "apple-iPadPro11Gen1"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_m": [
+          0.07656,
+          0.11112,
+          -0.007808
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "14": {
+      "definition_name": "iPadPro11Gen1_14",
+      "status": "defined",
+      "sensor_role": "front_camera",
+      "geometry_scope": "front_cover_glass_reference",
+      "origin": {
+        "rule": "front_camera_cover_region_center",
+        "source_feature": {
+          "front_uv_mm": [
+            89.26,
+            4.37
+          ],
+          "depth_mm": 0,
+          "page": 118,
+          "feature": "FRONT CAMERA keepout centre on front glass",
+          "source_id": "apple-iPadPro11Gen1"
+        },
+        "surface": "front cover-glass datum",
+        "position_in_portrait_01_m": [
+          0.0,
+          0.11945,
+          0.0
+        ]
+      },
+      "axes": {
+        "same_as": "iPadPro11Gen1_01",
+        "handedness": "right"
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "nominal"
+    },
+    "15": {
+      "definition_name": "iPadPro11Gen1_15",
+      "status": "role_only",
+      "sensor_role": "rear_flash",
+      "geometry_scope": "external_component_window_reference",
+      "origin": {
+        "rule": "external_cover_surface_center",
+        "source_feature": {
+          "rear_uv_mm": [
+            12.7,
+            22.62
+          ],
+          "depth_mm": null,
+          "page": 119,
+          "source_id": "apple-iPadPro11Gen1"
+        },
+        "surface": "exterior component cover/window datum",
+        "position_in_portrait_01_xy_m": [
+          0.07656,
+          0.1012
+        ]
+      },
+      "axes": {
+        "handedness": "right",
+        "x": "rear_view_right",
+        "y": "display_up",
+        "z": "rear_outward",
+        "rotation_in_01": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "required_parameters": [
+        "orientation"
+      ],
+      "local_transform_status": "unresolved",
+      "unresolved_reason": "Exterior surface depth is not registered."
+    }
+  },
+  "notes": [
+    "Apple Accessory Design Guidelines, 2018-11-07; archived by Bluetooth SIG. Source values retain the engineering drawing precision."
+  ],
+  "source_kind": "archived_engineering_drawing"
+}
