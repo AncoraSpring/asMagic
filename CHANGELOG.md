@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+
+- Added the `asTriad` Swift package product for RealityKit.
+- Added frame labels with an optional subtitle in Swift and Python. The Python label follows the frame in MuJoCo and exposes a world-space anchor for other renderers.
+
 ## 1.4.0
 
 - Import `asDevice`, `asTriad`, and `asCube` directly after installing the asMagic SDK. The same components are available from `asMagic` under their full names.

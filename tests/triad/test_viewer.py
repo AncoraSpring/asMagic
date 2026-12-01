@@ -103,6 +103,36 @@ def test_capacity_failure_preserves_previous_user_geometry():
     assert viewer.user_scn.ngeom == 1
 
 
+def test_custom_caption_moves_with_attachment_and_can_be_cleared():
+    model, data = model_data()
+    frame = asTriad(size=20, labels=False).attach(model, body="box")
+    frame.set_label("Camera 01", subtitle="World origin")
+    viewer = Viewer(model)
+    overlay = TriadOverlay(model, [frame])
+    overlay.update(viewer, data)
+
+    (first_rect, first_image), = viewer.images
+    label = frame.label_anchor((0, 0, 1))
+    assert label.text == "Camera 01"
+    assert label.subtitle == "World origin"
+    assert label.anchor == "top"
+    np.testing.assert_allclose(label.position, (0, 0, 0.1 - 0.72 * 0.02))
+    assert np.any(first_image != first_image[0, 0])
+
+    data.qpos[0] = 0.05
+    mujoco.mj_forward(model, data)
+    overlay.update(viewer, data)
+    (second_rect, second_image), = viewer.images
+    assert (first_rect.left, first_rect.bottom) != (second_rect.left, second_rect.bottom)
+    assert first_image is second_image
+
+    frame.set_label(None)
+    frame.set_labels(True)
+    overlay.update(viewer, data)
+    assert frame.label_anchor((0, 0, 1)) is None
+    assert len(viewer.images) == 3  # Only the axis letters remain.
+
+
 def test_wrong_model_and_missing_native_label_api_are_reported():
     model, data = model_data()
     _, other_data = model_data()

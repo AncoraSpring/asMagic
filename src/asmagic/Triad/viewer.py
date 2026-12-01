@@ -12,7 +12,8 @@ from collections.abc import Iterable
 import mujoco
 import numpy as np
 
-from .core import asTriad, TriadLabel, _basis, _camera, _room_point
+from ._label_image import label_image
+from .core import asTriad, _basis, _camera, _caption_rect, _room_point
 
 
 class TriadOverlay:
@@ -45,8 +46,6 @@ class TriadOverlay:
         # A zero category mask updates camera/frustum without copying model
         # geometry. Only one capacity slot is needed for this projection scene.
         self._projection = mujoco.MjvScene(model, maxgeom=1) if labels else None
-        self._font = None
-        self._image_cache: dict[tuple[str, tuple[float, float, float]], np.ndarray] = {}
 
     def update(self, viewer, data: mujoco.MjData) -> int:
         """Replace this viewer's triads and labels; return visual geom count.
@@ -88,7 +87,7 @@ class TriadOverlay:
         return count
 
     def _label_images(self, viewer, data: mujoco.MjData):
-        if not any(frame.labels for frame in self._frames):
+        if not any(frame.labels or frame.label is not None for frame in self._frames):
             return []
         viewport = getattr(viewer, "viewport", None)
         if viewport is None or viewport.width <= 0 or viewport.height <= 0:
@@ -118,8 +117,13 @@ class TriadOverlay:
                 ny = (y - camera.frustum_bottom) / span
                 if not (0 <= nx <= 1 and 0 <= ny <= 1):
                     continue
-                pixels = self._label_image(label)
+                pixels = label_image(label.text, label.color, label.subtitle)
                 height, width = pixels.shape[:2]
+                if label.anchor == "top":
+                    rect = _caption_rect(viewport, nx, ny, width, height)
+                    if rect is not None:
+                        images.append((rect, pixels))
+                    continue
                 if width > viewport.width or height > viewport.height:
                     continue
                 left = round(viewport.left + nx * viewport.width - width / 2)
@@ -133,34 +137,3 @@ class TriadOverlay:
                 )
                 images.append((mujoco.MjrRect(left, bottom, width, height), pixels))
         return images
-
-    def _label_image(self, label: TriadLabel) -> np.ndarray:
-        key = label.text, label.color
-        cached = self._image_cache.get(key)
-        if cached is not None:
-            return cached
-        try:
-            from PIL import Image, ImageDraw, ImageFont
-        except ImportError as error:
-            raise ImportError(
-                "native viewer labels require Pillow; reinstall asTriad or use labels=False"
-            ) from error
-        if self._font is None:
-            self._font = ImageFont.load_default(size=20)
-        bounds = self._font.getbbox(label.text)
-        padding = 4
-        size = (
-            bounds[2] - bounds[0] + 2 * padding,
-            bounds[3] - bounds[1] + 2 * padding,
-        )
-        image = Image.new("RGB", size, (17, 21, 28))
-        color = tuple(int(round(channel * 255)) for channel in label.color)
-        ImageDraw.Draw(image).text(
-            (padding - bounds[0], padding - bounds[1]),
-            label.text,
-            font=self._font,
-            fill=color,
-        )
-        pixels = np.asarray(image).copy()
-        self._image_cache[key] = pixels
-        return pixels

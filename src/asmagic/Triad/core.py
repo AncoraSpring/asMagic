@@ -11,11 +11,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 from numbers import Integral
-from typing import Sequence
+from typing import Literal, Sequence
 
 import mujoco
 import numpy as np
 
+from ._label_image import label_image
 from .primitives import ARROW_GEOM_COUNT, AXIS_ROTATIONS, cone_triangles
 from .proportions import ORIGIN_RADIUS, SHAFT_FRACTION, AXIS_LENGTH, SHAFT_RADIUS
 
@@ -30,11 +31,13 @@ _LABEL_DISTANCE = 4.65
 
 @dataclass(frozen=True)
 class TriadLabel:
-    """A label anchor in model/world coordinates, with an RGB text color."""
+    """Text and its center or top-center anchor in model/world meters."""
 
     text: str
     position: tuple[float, float, float]
     color: tuple[float, float, float]
+    subtitle: str | None = None
+    anchor: Literal["center", "top"] = "center"
 
 
 @dataclass(frozen=True)
@@ -148,6 +151,8 @@ class asTriad:
                 "name must contain printable ASCII supported by MuJoCo's font"
             )
         self._name = name
+        self._shows_frame_symbol = bool(name)
+        self._caption: tuple[str, str | None] | None = None
         self.set_size(size)
         self.set_axes(axes)
         self.set_labels(labels)
@@ -175,6 +180,36 @@ class asTriad:
     @property
     def labels(self) -> bool:
         return self._labels
+
+    @property
+    def label(self) -> str | None:
+        """The current custom frame label title, if set."""
+        return self._caption[0] if self._caption else None
+
+    def set_label(self, title: str | None, subtitle: str | None = None) -> None:
+        """Show a title and optional subtitle below the origin, or clear with None.
+
+        Replaces the default frame symbol. Axis letters still use set_labels().
+        """
+        if title is not None and not isinstance(title, str):
+            raise TypeError("title must be a string or None")
+        if subtitle is not None and not isinstance(subtitle, str):
+            raise TypeError("subtitle must be a string or None")
+        title = title.strip() if title is not None else ""
+        self._caption = (title, (subtitle or "").strip() or None) if title else None
+        self._shows_frame_symbol = False
+
+    def label_anchor(self, camera_up: Sequence[float]) -> TriadLabel | None:
+        """Return the custom caption for any renderer using a world-space camera up vector."""
+        if self._caption is None:
+            return None
+        up = _vector(camera_up, "camera_up")
+        length = float(np.linalg.norm(up))
+        if not math.isfinite(length) or length == 0:
+            raise ValueError("camera_up must have a finite nonzero length")
+        point = self._position - (0.72 * self.world_diameter() / length) * up
+        title, subtitle = self._caption
+        return TriadLabel(title, tuple(point), (1.0, 1.0, 1.0), subtitle, "top")
 
     @property
     def name(self) -> str:
@@ -459,11 +494,11 @@ class asTriad:
     def label_positions(
         self, scene: mujoco.MjvScene, *, viewport_height: int | None = None
     ) -> tuple[TriadLabel, ...]:
-        """Return frame-symbol and selected-axis world anchors and text colors.
+        """Return visible caption, frame-symbol and axis anchors and text colors.
 
         Use these anchors to place endpoint text in a renderer's own overlay.
         """
-        if not self._labels:
+        if not (self._labels or self._caption):
             return ()
         diameter = self.world_diameter()
         if not self._in_front(scene):
@@ -479,7 +514,12 @@ class asTriad:
             up = transform.reshape(3, 3).T @ up
         origin = self._position - diameter * (0.8 * right + 0.95 * up)
         labels: list[TriadLabel] = []
-        if self._name:
+        caption = self.label_anchor(up)
+        if caption is not None:
+            labels.append(caption)
+        if not self._labels:
+            return tuple(labels)
+        if self._shows_frame_symbol:
             labels.append(
                 TriadLabel("{" + self._name + "}", tuple(origin), (0.95, 0.97, 1.0))
             )
@@ -504,7 +544,7 @@ class asTriad:
         over rendered geometry. Mono scenes are supported; render each eye's
         text overlay separately when integrating stereo.
         """
-        if viewport.width <= 0 or viewport.height <= 0 or not self._labels:
+        if viewport.width <= 0 or viewport.height <= 0 or not (self._labels or self._caption):
             return 0
         if scene.stereo != mujoco.mjtStereo.mjSTEREO_NONE:
             raise ValueError(
@@ -536,6 +576,15 @@ class asTriad:
             )
             if not (0 <= nx <= 1 and 0 <= ny <= 1):
                 continue
+            if label.anchor == "top":
+                pixels = label_image(label.text, label.color, label.subtitle)
+                height, width = pixels.shape[:2]
+                rect = _caption_rect(viewport, nx, ny, width, height)
+                if rect is not None:
+                    rgb = np.ascontiguousarray(pixels[::-1]).reshape(-1)
+                    mujoco.mjr_drawPixels(rgb, None, rect, context)
+                    drawn += 1
+                continue
             width = sum(int(context.charWidth[ord(char)]) for char in label.text) + 6
             height = int(context.charHeight) + 4
             left = round(viewport.left + nx * viewport.width - width / 2)
@@ -558,6 +607,16 @@ class asTriad:
             )
             drawn += 1
         return drawn
+
+
+def _caption_rect(viewport: mujoco.MjrRect, x: float, y: float,
+                  width: int, height: int) -> mujoco.MjrRect | None:
+    bottom = round(viewport.bottom + y * viewport.height) - height
+    if width > viewport.width or bottom < viewport.bottom:
+        return None
+    left = round(viewport.left + x * viewport.width - width / 2)
+    left = max(viewport.left, min(left, viewport.left + viewport.width - width))
+    return mujoco.MjrRect(left, bottom, width, height)
 
 
 # Compatibility for existing clients; the canonical public class is asTriad.

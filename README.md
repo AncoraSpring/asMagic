@@ -17,7 +17,7 @@
 Use Python 3.10 or later and Git. Run the install command in a virtual environment.
 
 ```bash
-python -m pip install "asmagic @ git+https://github.com/AncoraSpring/asMagic.git@v1.4.0"
+python -m pip install "asmagic @ git+https://github.com/AncoraSpring/asMagic.git@v1.6.0"
 ```
 
 Query a device frame, export RGB axes for MuJoCo, and create a printable calibration cube. This example runs without an iPhone or a graphics window.
@@ -101,6 +101,15 @@ Parametric RGB coordinate frames for MuJoCo. The sphere marks the origin. Frame 
 - Display multiple frames in an existing viewer with `TriadOverlay` or use the installed `asTriad` viewer and its attachment demo. [Viewer setup](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/quick-start) · [Robot examples](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/examples)
 - Export STL in millimeters for printing or MJCF in meters for MuJoCo. Select the positive axes to include. [Print export](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/printing)
 
+```python
+from asTriad import asTriad
+
+frame = asTriad(size=20)
+frame.set_label("Tool tip", subtitle="Tracked pose")
+```
+
+`TriadOverlay` shows the label in the MuJoCo viewer. To render it elsewhere, use `frame.label_anchor(camera_up)` for its text and world-space anchor.
+
 ### asCube
 
 Printable calibration geometry and MuJoCo camera navigation. Cube size is the distance between opposite planar faces, in millimeters. [asCube guide](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube)
@@ -113,7 +122,15 @@ Native MuJoCo views require a desktop OpenGL context. Geometry exports run headl
 
 ## Swift packages
 
-The Swift packages are distributed separately. Each guide lists the package URL and the product to add in Xcode.
+Add this repository to Xcode with version **1.6.0** or later and select the **asTriad** product.
+
+```swift
+import asTriad
+
+let frame = try asTriad(size: 20, appearance: .overlay)
+frame.setLabel("Screen 01", subtitle: "World origin")
+anchor.addChild(frame.entity)
+```
 
 | Swift product | Platforms and use |
 | --- | --- |

@@ -127,6 +127,24 @@ def test_axis_commands_and_labels_are_independent():
     assert not triad.label_positions(scene)
 
 
+def test_draw_label_uses_both_lines_and_camera_relative_top_anchor(monkeypatch):
+    _, _, _, scene = make_scene(distance=0.5)
+    frame = asTriad(size=20, labels=False)
+    frame.set_label("Screen 01", subtitle="World origin")
+    viewport = mujoco.MjrRect(20, 40, 640, 480)
+    calls = []
+    monkeypatch.setattr(mujoco, "mjr_drawPixels", lambda *args: calls.append(args))
+    assert frame.draw_labels(scene, viewport, None) == 1
+    rgb, depth, rect, context = calls[0]
+    assert depth is None and context is None
+    assert rgb.shape == (rect.height * rect.width * 3,) and rgb.flags.c_contiguous
+    assert rect.bottom + rect.height < viewport.bottom + viewport.height / 2
+    two_lines = rect.height
+    frame.set_label("Screen 01")
+    assert frame.draw_labels(scene, viewport, None) == 1
+    assert calls[1][2].height < two_lines
+
+
 @pytest.mark.parametrize("orthographic", [False, True])
 @pytest.mark.parametrize("distance", [0.5, 3.0, 15.0])
 @pytest.mark.parametrize("height", [400, 1200])
