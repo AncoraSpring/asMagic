@@ -36,18 +36,16 @@
 
 ## Quick start
 
-Install the Python SDK in a virtual environment with Python 3.10 or later and Git.
+Use Python 3.10 or later. Install the [asmagic package from PyPI](https://pypi.org/project/asmagic/) for the stream receivers, asTriad, asDevice, and asCube.
 
 ```bash
-python -m pip install "asmagic @ git+https://github.com/AncoraSpring/asMagic.git@v1.7.0"
+python -m pip install "asmagic>=1.7.0"
 ```
 
 Query a device frame, export RGB axes for MuJoCo, and create a printable calibration cube. This example runs without an iPhone or a graphics window.
 
 ```python
-import asDevice
-import asTriad
-import asCube
+from asMagic import asTriad, asDevice, asCube
 
 phone = asDevice.DeviceFrames("iPhone17Pro", orientation="portrait")
 print(phone.transform(target="01", source="11").translation)  # meters
@@ -58,8 +56,6 @@ cube = asCube.AsCube.from_marker_design("blade34")
 cube.export_stl("cube.stl")
 cube.export_marker_svg("markers.svg")
 ```
-
-All three imports come from the same installation. Use `from asMagic import asDevice, asTriad, asCube` if you prefer a single import statement.
 
 ## Receive a stream
 
@@ -124,9 +120,9 @@ Parametric RGB coordinate frames for MuJoCo. The sphere marks the origin. Frame 
 - Export STL in millimeters for printing or MJCF in meters for MuJoCo. Select the positive axes to include. [Print export](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/astriad/printing)
 
 ```python
-from asTriad import asTriad
+from asMagic import asTriad
 
-frame = asTriad(size=20)
+frame = asTriad.AsTriad(size=20)
 frame.set_label("Tool tip", subtitle="Tracked pose")
 ```
 
