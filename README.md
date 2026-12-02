@@ -2,7 +2,16 @@
   <img src="docs/assets/sdk-banner.png" alt="asMagic Swift and Python SDK">
 </h1>
 
-<p align="center">Device coordinates and RealityKit for Swift. Live Apple device streams, simulation geometry, and 3D printing for Python.</p>
+<p align="center">
+  <strong>Spatial capture and live sensor streaming for robotics and computer vision.</strong><br>
+  Available on iPhone, iPad, and Mac.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6661033548"><img src="docs/assets/app-store-badge.svg" alt="Download asMagic on the App Store" height="40"></a>
+</p>
+
+<p align="center"><a href="https://doc.ancoraspring.com/asmagic">Documentation</a></p>
 
 <p align="center">
   <a href="https://github.com/AncoraSpring/asMagic/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/AncoraSpring/asMagic/actions/workflows/ci.yml/badge.svg"></a>
@@ -10,18 +19,20 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-397161"></a>
 </p>
 
-<p align="center"><a href="https://doc.ancoraspring.com/asmagic">Documentation</a></p>
+## asMagic app
 
-## Swift packages
+- **Capture and track.** Use a supported iPhone to record RGB video, depth, camera pose, and motion, or to track bodies, hands, and faces.
+- **Stream live data.** Send camera, motion, and tracking data to a computer over Wi-Fi, Ethernet, or USB.
+- **Connect devices and robots.** Use Dashboard on iPhone or iPad to configure nearby sensors, or use iPhone motion to control a supported Universal Robots arm.
 
-In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/AncoraSpring/asMagic.git`, and select **Up to Next Major Version** from **1.7.0**. Add the product your target uses.
+## What this repository provides
 
-| Swift product | Use |
+| What you want to do | Where to start |
 | --- | --- |
-| `asDevice` | Resolve model frames, transform coordinates between devices, and work with shared spaces. |
-| `asTriad` | Place and customize native RGB coordinate frames in RealityKit. |
-
-These products run on iOS 15+, macOS 12+, and visionOS 1+, and require Xcode 15 or later. The [Swift installation guide](swift/README.md) includes SwiftPM and code examples. Download the [Swift-only source package](https://github.com/AncoraSpring/asMagic/releases/download/v1.7.0/asMagic-Swift-1.7.0.zip) to add it locally in Xcode.
+| Receive live video, depth, camera pose, motion, tracking, or controller input from the app. | [Python stream receivers](#receive-a-stream) |
+| Locate a screen or camera cover relative to a device body and transform points between reference frames. | `asDevice` · [Python](#asdevice) · [Swift](#swift-packages) |
+| Add labeled XYZ axes to a robot simulation or a native 3D scene. | `asTriad` · [MuJoCo with Python](#astriad) · [RealityKit with Swift](#swift-packages) |
+| Export a printable calibration cube and ArUco marker sheet, or add a view cube to a simulation. | `asCube` · [Python](#ascube) |
 
 ## Quick start
 
@@ -130,6 +141,17 @@ Printable calibration geometry and MuJoCo camera navigation. Cube size is the di
 - Add `ViewCube` to a simulation for click-to-snap views and drag-to-orbit controls. Use `Viewer` to open an MJCF scene or integrate an active MuJoCo model. The `ascube` command also supports orthographic views, PNG screenshots, and headless exports. [MuJoCo integration](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube/simulation) · [Cube quick start](https://doc.ancoraspring.com/asmagic/simulation-and-coordinates/ascube/quick-start)
 
 Native MuJoCo views require a desktop OpenGL context. Geometry exports run headlessly.
+
+## Swift packages
+
+In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/AncoraSpring/asMagic.git`, and select **Up to Next Major Version** from **1.7.0**. Add the product your target uses.
+
+| Swift product | Use |
+| --- | --- |
+| `asDevice` | Resolve model frames, transform coordinates between devices, and work with shared spaces. |
+| `asTriad` | Place and customize native RGB coordinate frames in RealityKit. |
+
+These products run on iOS 15+, macOS 12+, and visionOS 1+, and require Xcode 15 or later. The [Swift installation guide](swift/README.md) includes SwiftPM and code examples. Download the [Swift-only source package](https://github.com/AncoraSpring/asMagic/releases/download/v1.7.0/asMagic-Swift-1.7.0.zip) to add it locally in Xcode.
 
 ## Contributing
 
