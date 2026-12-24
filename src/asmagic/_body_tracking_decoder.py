@@ -47,7 +47,7 @@ def _compose_rotation(anchor: np.ndarray, joint: np.ndarray) -> np.ndarray:
 
 
 def _arkit(message) -> BodyTrackingFrame:
-    if message.tracking_state not in ("tracking", "searching", "interrupted", "unavailable", "failed"):
+    if message.tracking_state not in ("tracking", "searching", "limited", "interrupted", "unavailable", "failed"):
         raise ValueError("Expected native ARKit body tracking data on port 8100")
     frame = BodyTrackingFrame(BodyTrackingModel.ARKIT, message.timestamp, message.source_timestamp,
                               message.session_id, message.session_id, message.tracking_state,

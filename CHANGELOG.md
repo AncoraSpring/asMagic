@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0
+
+- Read ARKit joints from one iPhone in a right-handed, Z-up frame with `MocapSpace`. Set the origin and yaw for your lab.
+- Record 17 or 91 points with `MocapTake` or `asmagic-mocap`. [Export C3D and CSV](docs/mocap.md) with tracking gaps, source timestamps, orientations and a coordinate definition.
+- Accept ARKit's `limited` status in the unified body receiver. Existing ports, wire messages and raw coordinate units stay unchanged.
+
 ## 1.7.0
 
 - Published the Python SDK on PyPI as `asmagic`, including the stream receivers, asTriad, asDevice, and asCube.

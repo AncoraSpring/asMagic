@@ -65,6 +65,8 @@ The new face message uses schema version **2**. Face field numbers 1â€“9 and 11â
 
 The [illustrated body guide](body-tracking.md) defines the complete native ARKit and MediaPipe payloads and their shared human API. ARKit sends the complete 91-node name-to-transform dictionary, with model-space and parent-local transforms, parent names, direct-tracking flags and an optional world anchor. MediaPipe sends every detected person with a session-scoped ID and all 33 indexed landmarks, image/body/model coordinates, optional registered camera/world coordinates, visibility and presence. Per-landmark rotations are unavailable for MediaPipe.
 
+The [single-iPhone motion export](mocap.md#align-the-axes) converts the ARKit world frame to forward, left, up in millimeters on the receiver. The original network fields keep their units and axes.
+
 Native MediaPipe matrices are column-major flattened arrays; the SDK reshapes them into conventional NumPy matrices. Source timestamps are iPhone monotonic seconds; frame timestamps are wall-clock seconds. World origins are scoped by `world_frame_id`. Missing world registration never falls back to a body-relative value. Low-confidence points are preserved and position/rotation availability have separate masks.
 
 `BodyPose.BodyPoseMessage` is a separate 2D upper-body contract. It has relative joint positions/angles, confidence, JSON backup, detection FPS and frame ID. Its nested `upper_body.timestamp` is milliseconds, unlike the floating-point seconds used by other channels.

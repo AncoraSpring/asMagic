@@ -126,6 +126,8 @@ if __name__ == "__main__":
 
 ## Body people, named joints and arrays
 
+For one iPhone, [MocapSpace and MocapTake](mocap.md) convert either ARKit receiver’s frames to lab coordinates and export C3D and CSV.
+
 The required `model` argument selects ARKit or MediaPipe and its native port. Read one frame, then iterate `frame.people` or use `frame.person(id)`. Named joint access works for both models:
 
 ```python

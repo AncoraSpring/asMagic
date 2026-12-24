@@ -30,6 +30,7 @@
 | What you want to do | Where to start |
 | --- | --- |
 | Receive live video, depth, camera pose, motion, tracking, or controller input from the app. | [Python stream receivers](#receive-a-stream) |
+| Record one iPhone’s ARKit joint trajectories in millimeters for motion analysis. | [C3D, CSV and live Python readings](docs/mocap.md) |
 | Locate a screen or camera cover relative to a device body and transform points between reference frames. | `asDevice` · [Python](#asdevice) · [Swift](#swift-packages) |
 | Add labeled XYZ axes to a robot simulation or a native 3D scene. | `asTriad` · [MuJoCo with Python](#astriad) · [RealityKit with Swift](#swift-packages) |
 | Export a printable calibration cube and ArUco marker sheet, or add a view cube to a simulation. | `asCube` · [Python](#ascube) |
