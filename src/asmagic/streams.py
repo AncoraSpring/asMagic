@@ -46,6 +46,9 @@ def subscribe(stream: str, ip: str = None, *, transport="tcp", udid=None, **kwar
         ip = "usb:" + udid if udid else "usb"
     elif udid is not None:
         raise ValueError("udid requires transport='usb'")
+    if stream == "mocap":
+        from .mocap import MocapSubscriber
+        return MocapSubscriber(ip, **kwargs)
     if stream == "body":
         return BodyTrackingDataSubscriber(ip, **kwargs)
     if stream == "face_hand":
@@ -54,5 +57,5 @@ def subscribe(stream: str, ip: str = None, *, transport="tcp", udid=None, **kwar
     try:
         info = STREAMS[stream]
     except KeyError as error:
-        raise ValueError("Unknown stream '{}'; choose {}".format(stream, ", ".join(STREAMS) + ", body")) from error
+        raise ValueError("Unknown stream '{}'; choose {}".format(stream, ", ".join(STREAMS) + ", body, mocap")) from error
     return info.subscriber(ip, **kwargs)

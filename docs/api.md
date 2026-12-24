@@ -184,7 +184,7 @@ if __name__ == "__main__":
     main()
 ```
 
-Native arrays retain every detector node. The common layout provides twelve fixed anatomical rows. Position and rotation validity are separate, and unavailable world coordinates stay missing. See the [illustrated body guide](body-tracking.md) for exact types, units, confidence and identity definitions.
+Native arrays retain every detector node. For live lab coordinates and matching C3D labels, use [MocapSubscriber](mocap.md#subscribe-to-live-points). Position and rotation validity are separate, and unavailable world coordinates stay missing. See the [illustrated body guide](body-tracking.md) for exact types, units, confidence and identity definitions.
 
 ```python
 from asmagic import BodyTrackingDataSubscriber
@@ -202,9 +202,8 @@ def main():
                 print("No person detected in this frame")
                 continue
             for person in frame.people:
-                # Omit layout="common" to read all 33 or 91 model-specific rows.
-                body = person.skeleton(space="body", layout="common")
-                world = person.skeleton(space="world", layout="common")
+                body = person.skeleton(space="body")
+                world = person.skeleton(space="world")
                 print(f"\nPerson {person.label} (ID: {person.id})")
                 print("Joint names:", body.names)
                 print("Body positions [x, y, z] (m):\n", body.positions)

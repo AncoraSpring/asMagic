@@ -188,3 +188,63 @@ def test_single_frame_stays_valid_and_cannot_be_overwritten(tmp_path):
     take.write_c3d(tmp_path / "single.c3d")
     assert take.trajectories().shape == (1, 17, 3)
     assert (tmp_path / "single.c3d").stat().st_size > 512
+
+
+@pytest.mark.parametrize("layout,label", [("body17", "LWrist"), ("arkit91", "left_hand_joint")])
+def test_live_points_and_recording_share_one_source(monkeypatch, layout, label):
+    from asMagic import MocapSubscriber, subscribe
+    import asmagic.usb
+
+    raw = message(x=1)
+    raw.joints["left_hand_joint"].ClearField("rotation")
+    packets = [raw.SerializeToString(), message(50.1, x=2).SerializeToString()]
+    reset = message(50.2)
+    reset.session_id = "different"
+    packets.append(reset.SerializeToString())
+
+    class Reader:
+        def __init__(self, *args):
+            assert args == ("usb", 8100, 120, False)
+            self.closed = False
+
+        def read(self, timeout):
+            return packets.pop(0)
+
+        def close(self):
+            self.closed = True
+
+    monkeypatch.setattr(asmagic.usb, "USBPortReader", Reader)
+    space = MocapSpace(layout=layout, origin_m=(0.5, 0, 0), yaw_deg=90)
+    take = MocapTake(space=space, rate_hz=10)
+    with subscribe("mocap", transport="usb", take=take) as receiver:
+        assert isinstance(receiver, MocapSubscriber)
+        device = receiver._usb
+        assert receiver.decode(packets[0]).labels == space.labels and not len(take)
+        first = receiver.receive(timeout=1000)
+        second = next(receiver.stream())
+        np.testing.assert_allclose(first.position_mm(label), [500, 0, 0], atol=1e-6)
+        assert first.rotation_xyzw(label) is None
+        assert second.rotation_xyzw(label).shape == (4,)
+        with pytest.raises(ValueError, match="origin changed"):
+            next(receiver)
+        assert len(take) == 2
+        np.testing.assert_allclose(take.trajectories(), [first.positions_mm, second.positions_mm])
+    assert device.closed
+    with pytest.raises(StopIteration):
+        receiver.receive(timeout=0)
+
+
+def test_live_untracked_and_invalid_options():
+    from asmagic import MocapSubscriber
+
+    with pytest.raises(ValueError, match="space"):
+        MocapSubscriber("usb", space=MocapSpace(), take=MocapTake())
+    with MocapSubscriber("127.0.0.1") as receiver:
+        m = message()
+        m.tracked_joints["left_hand_joint"] = False
+        sample = receiver.decode(m.SerializeToString())
+        assert sample.position_mm("LWrist") is None
+        assert sample.rotation_xyzw("LWrist") is None
+        assert receiver.received_frames == 0
+        with pytest.raises(ValueError, match="positions_mm"):
+            receiver.stream(plot=True)

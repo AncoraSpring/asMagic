@@ -19,10 +19,10 @@ def joint_catalog():
     enums = ast.parse((PACKAGE / "joints.py").read_text(encoding="utf-8"))
     accessors = ast.parse((PACKAGE / "tracking_types.py").read_text(encoding="utf-8"))
     page = ["# Joint names, enums and typed attributes", "",
-            "Select one person from `frame.people`, then use the paths below to read their joints. Rows match `person.skeleton()` for each model; use `layout=\"common\"` for the twelve shared rows.", "",
+            "Select one person from `frame.people`, then use the paths below to read their joints. Rows match `person.skeleton()` for each model. For [live lab points](../mocap.md#subscribe-to-live-points), use `MocapSubscriber`.", "",
             "Left and right refer to the person's own body. Missing joints return `None`; unavailable array values keep their rows with NaN and a false validity flag.", "",
             "[Body examples](body.md) · [Hand examples](hand.md) · [Data format and API](api-reference.md)", ""]
-    from asmagic.body_tracking import (ARKIT_JOINT_NAMES, COMMON_BODY_JOINT_NAMES,
+    from asmagic.body_tracking import (ARKIT_JOINT_NAMES,
                                        MEDIAPIPE_JOINT_NAMES)
     def location(name):
         special = {"root": "Body root", "hips": "Pelvis", "mouth_left": "Left mouth corner",
@@ -36,9 +36,6 @@ def joint_catalog():
         words = name.replace("_", " ").replace("hand mid", "middle finger").replace("hand pinky", "little finger")
         words = words.replace("hand index", "index finger").replace("hand ring", "ring finger").replace("hand thumb", "thumb")
         return words.capitalize()
-    page.extend(["## Common body: twelve fixed rows", "", "| Row | Read with | Location |", "|---:|---|---|"])
-    page.extend("| {} | `person.joints.{}` | {} |".format(row, name, location(name))
-                for row, name in enumerate(COMMON_BODY_JOINT_NAMES))
     page.extend(["", "## MediaPipe: 33 landmarks", "",
                  "Rows match the default 33-joint skeleton array. All positions are preserved, including low-score estimates; joint rotations are unavailable.", "",
                  "| Row | Read with | Location |", "|---:|---|---|"])

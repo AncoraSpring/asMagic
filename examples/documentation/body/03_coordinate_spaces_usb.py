@@ -13,9 +13,8 @@ def main():
                 print("No person detected in this frame")
                 continue
             for person in frame.people:
-                # Omit layout="common" to read all 33 or 91 model-specific rows.
-                body = person.skeleton(space="body", layout="common")
-                world = person.skeleton(space="world", layout="common")
+                body = person.skeleton(space="body")
+                world = person.skeleton(space="world")
                 print(f"\nPerson {person.label} (ID: {person.id})")
                 print("Joint names:", body.names)
                 print("Body positions [x, y, z] (m):\n", body.positions)

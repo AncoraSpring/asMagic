@@ -174,7 +174,7 @@ Read full-body joint data from asMagic's **Body Tracking** feature. Use `BodyTra
 | `frame.selected_person` | Optional App-selected MediaPipe target; other people remain available |
 | `person.joints.left_shoulder`, `.right_elbow`, `.left_hip`, `.right_knee` | Named joints on both sides of the person's own body; unavailable joints are `None` |
 | `person.skeleton()` | All 91 ARKit or 33 MediaPipe rows |
-| `person.skeleton(layout="common")` | Twelve major joints on both arms and legs, with the same row order for both models |
+| `MocapSubscriber(HOST)` | [Live ARKit points](../mocap.md#subscribe-to-live-points) in millimeters with the same labels as C3D |
 | `person.skeleton(space="world")` | World positions; unavailable positions are NaN with `valid=False` |
 | `skeleton.valid`, `skeleton.rotation_valid` | Position and rotation availability masks |
 | `skeleton.usable` | Position available and model-specific quality criterion met; no rows are removed |
@@ -183,7 +183,7 @@ Read full-body joint data from asMagic's **Body Tracking** feature. Use `BodyTra
 
 MediaPipe provides joint positions and visibility/presence scores, but no joint rotations. Low-quality positions remain readable. ARKit distinguishes directly tracked joints from estimated nodes. MediaPipe person IDs are scoped to a session; ARKit's `"body"` ID represents one body slot and cannot identify a returning human.
 
-See the [Body Tracking guide](../body-tracking.md) for runnable examples, coordinate spaces, units and missing-data behavior. The [joint catalog](joint-catalog.md) lists all twelve common rows, all 33 MediaPipe rows and all 91 ARKit rows with their Python paths and locations. Complete runnable files are on the [body examples page](body.md).
+See the [Body Tracking guide](../body-tracking.md) for runnable examples, coordinate spaces, units and missing-data behavior. The [joint catalog](joint-catalog.md) lists all 33 MediaPipe rows and all 91 ARKit rows with their Python paths and locations. Complete runnable files are on the [body examples page](body.md).
 
 ## 2D upper body
 

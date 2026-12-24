@@ -1,5 +1,5 @@
 """Receive asMagic protobuf streams with receive(), iteration and context managers."""
-__version__ = "1.8.0"
+__version__ = "1.9.0"
 __author__ = "ASMagic Team"
 
 from .arDataSubscriber import ARDataSubscriber, connect
@@ -34,10 +34,10 @@ from .usb import USBConnection, USBPacket, usb_devices
 from .usb_host import usb_status
 from .plotting import TrackingPlotter, HandTrackingWindow, plot_tracking
 
-from .mocap import MocapFrame, MocapSpace, MocapTake
+from .mocap import MocapFrame, MocapSpace, MocapSubscriber, MocapTake
 
 __all__ = [
-    "MocapFrame", "MocapSpace", "MocapTake",
+    "MocapFrame", "MocapSpace", "MocapSubscriber", "MocapTake",
     "CameraDataSubscriber", "CameraFrame", "ARDataSubscriber", "IMUDataSubscriber", "JoystickDataSubscriber", "connect",
     "AirPodsDataSubscriber", "BodyPoseDataSubscriber", "ARBodyDataSubscriber",
     "BodyTrackingDataSubscriber", "BodyTrackingModel", "BodyTrackingSpace", "BodyTrackingFrame",

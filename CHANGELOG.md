@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0
+
+- Subscribe to live ARKit points with `MocapSubscriber` or `subscribe("mocap", host)`. Read named positions in millimeters and joint rotations in the same lab frame as the [motion export](docs/mocap.md).
+- Pass `take=` to record the readings on the same connection. Live frames keep the iPhone timestamps. C3D and trajectory CSV use the chosen output rate.
+
 ## 1.8.0
 
 - Read ARKit joints from one iPhone in a right-handed, Z-up frame with `MocapSpace`. Set the origin and yaw for your lab.

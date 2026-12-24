@@ -1,27 +1,11 @@
 # Joint names, enums and typed attributes
 
-Select one person from `frame.people`, then use the paths below to read their joints. Rows match `person.skeleton()` for each model; use `layout="common"` for the twelve shared rows.
+Select one person from `frame.people`, then use the paths below to read their joints. Rows match `person.skeleton()` for each model. For [live lab points](../mocap.md#subscribe-to-live-points), use `MocapSubscriber`.
 
 Left and right refer to the person's own body. Missing joints return `None`; unavailable array values keep their rows with NaN and a false validity flag.
 
 [Body examples](body.md) · [Hand examples](hand.md) · [Data format and API](api-reference.md)
 
-## Common body: twelve fixed rows
-
-| Row | Read with | Location |
-|---:|---|---|
-| 0 | `person.joints.left_shoulder` | Left shoulder |
-| 1 | `person.joints.right_shoulder` | Right shoulder |
-| 2 | `person.joints.left_elbow` | Left elbow |
-| 3 | `person.joints.right_elbow` | Right elbow |
-| 4 | `person.joints.left_wrist` | Left wrist |
-| 5 | `person.joints.right_wrist` | Right wrist |
-| 6 | `person.joints.left_hip` | Left hip |
-| 7 | `person.joints.right_hip` | Right hip |
-| 8 | `person.joints.left_knee` | Left knee |
-| 9 | `person.joints.right_knee` | Right knee |
-| 10 | `person.joints.left_ankle` | Left ankle |
-| 11 | `person.joints.right_ankle` | Right ankle |
 
 ## MediaPipe: 33 landmarks
 

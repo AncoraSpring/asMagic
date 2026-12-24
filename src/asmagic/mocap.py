@@ -13,6 +13,9 @@ import warnings
 
 import numpy as np
 
+from ._subscriber import DEFAULT_TIMEOUT, Subscriber
+from .arBodyDataSubscriber import DEFAULT_PORT
+
 from asmagic import (ARBodyDataSubscriber, ARBodyFrame, BODY_JOINT_NAMES,
                      BodyTrackingFrame, BodyTrackingModel)
 
@@ -49,6 +52,11 @@ class MocapFrame:
     def position_mm(self, label: str) -> np.ndarray | None:
         i = self.labels.index(label)
         return self.positions_mm[i] if self.valid[i] else None
+
+    def rotation_xyzw(self, label: str) -> np.ndarray | None:
+        """Return the joint-to-lab quaternion, or None when unavailable."""
+        q = self.rotations_xyzw[self.labels.index(label)]
+        return q if np.isfinite(q).all() else None
 
 
 class MocapSpace:
@@ -155,7 +163,9 @@ class MocapTake:
 
     def add(self, frame: ARBodyFrame | BodyTrackingFrame) -> MocapFrame:
         """Return the live reading and retain it from the first valid point onward."""
-        sample = self.space.convert(frame)
+        return self._retain(self.space.convert(frame))
+
+    def _retain(self, sample: MocapFrame) -> MocapFrame:
         if not self._samples and not sample.valid.any():
             return sample
         if self._samples and sample.session_id != self._samples[0].session_id:
@@ -255,6 +265,49 @@ class MocapTake:
                     missing_points=int(np.isnan(points[:, :, 0]).sum()))
         (dest / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
         return dest
+
+
+class MocapSubscriber(Subscriber[MocapFrame]):
+    """Read one iPhone's ARKit stream in the same lab space used for export.
+
+    By default keep only the newest packet. Pass a MocapTake to queue and
+    retain the samples you receive, using that take's space. No resampling
+    occurs until export. A timeout returns None, tracking loss returns a
+    sample with a false position mask, and a discontinuity stops retention
+    with ValueError so the earlier take can still be exported.
+    """
+
+    _message_type = ARBodyDataSubscriber._message_type
+
+    def __init__(self, ip: str, *, space: MocapSpace | None = None,
+                 take: MocapTake | None = None, port: int = DEFAULT_PORT,
+                 hwm: int | None = None, conflate: bool | None = None,
+                 verbose: bool = False):
+        if take is not None and space is not None:
+            raise ValueError("Configure space on the take when recording")
+        self._take = take
+        self.space = take.space if take is not None else (space or MocapSpace())
+        if hwm is None:
+            hwm = 120 if take is not None else 1
+        if conflate is None:
+            conflate = take is None
+        super().__init__(ip, port, hwm, conflate, verbose)
+
+    def decode(self, payload: bytes) -> MocapFrame:
+        """Convert one saved packet without appending it to a recording."""
+        return self.space.convert(ARBodyDataSubscriber.decode(payload))
+
+    def get_frame(self, timeout: int = DEFAULT_TIMEOUT) -> MocapFrame | None:
+        sample = super().get_frame(timeout)
+        if self._take is None or sample is None:
+            return sample
+        # Keep time/session errors outside the recoverable wire decode path.
+        return self._take._retain(sample)
+
+    def stream(self, timeout=DEFAULT_TIMEOUT, on_frame=None, *, plot=False, plot_options=None):
+        if plot:
+            raise ValueError("Use positions_mm and valid to plot lab points")
+        return super().stream(timeout, on_frame)
 
 
 def main(argv=None):

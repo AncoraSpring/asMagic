@@ -9,7 +9,7 @@ On a supported iPhone, open **Body tracking** in asMagic. In **Body tracking set
 Install the Python SDK on your computer, then replace the example IP address with the iPhone's address on the same network.
 
 ```bash
-python -m pip install "asmagic>=1.8.0"
+python -m pip install "asmagic>=1.9.0"
 asmagic-mocap 192.168.1.100 walk01 --seconds 10
 ```
 
@@ -24,27 +24,34 @@ For a trusted [USB connection](USB.md), replace the IP address with `usb`. The c
 
 The default `body17` layout includes Hips, Spine, Neck, Head, Jaw and both shoulders, elbows, wrists, hips, knees and ankles. Use `--layout arkit91` for all 91 native node labels. Auxiliary, face and finger nodes can remain empty when ARKit does not track them. The 17-point layout uses the same joint selection as the asMagic multi-view export. A matching label does not establish a common physical origin between systems.
 
-## Read a live wrist position
+## Subscribe to live points
 
-With an existing `ARBodyDataSubscriber` or `BodyTrackingDataSubscriber(model="arkit")`, pass the received frame to `MocapSpace.convert`. For recording, use `MocapTake.add` instead to retain the sample and return the same reading. The following example waits for a single sample.
+Use the same iPhone setup over Wi-Fi, Ethernet or USB. Press Ctrl+C to stop.
 
 ```python
-from asmagic import ARBodyDataSubscriber, MocapSpace
+from asMagic import MocapSubscriber
 
-space = MocapSpace()
-with ARBodyDataSubscriber("192.168.1.100") as receiver:
-    frame = receiver.receive(timeout=3000)
-    if frame is None:
-        print("No packet in three seconds")
-    else:
-        sample = space.convert(frame)
-        wrist = sample.position_mm("LWrist")
-        print("Left wrist (mm)", wrist if wrist is not None else "untracked")
+HOST = "192.168.1.100"  # Or "usb".
+
+try:
+    with MocapSubscriber(HOST) as stream:
+        for sample in stream:
+            wrist = sample.position_mm("LWrist")
+            if wrist is None:
+                print("Left wrist unavailable", sample.tracking_state)
+                continue
+            print(sample.source_timestamp, "LWrist (mm)", wrist)
+except KeyboardInterrupt:
+    pass
 ```
+
+`subscribe("mocap", HOST)` opens the same receiver. For a timed read, `stream.receive(timeout=1000)` returns `None` after one second without a frame. A frame can arrive with no tracked points. Use `sample.rotation_xyzw("LWrist")` to check the joint orientation separately. Check `session_id` before comparing readings across frames.
+
+Live readings keep the source clock. `LWrist` identifies the same estimated point in Python, C3D and the `Body:LWrist` trajectory columns. Vicon projects can have different point labels and lab axes. Check your project mapping before comparing data.
 
 Each `MocapFrame` contains `labels`, `positions_mm` (N × 3), `rotations_xyzw` (N × 4), `valid` (position mask), `tracking_state`, `source_timestamp` and `session_id`. Missing values are NaN in arrays. Check rotation availability separately with `numpy.isfinite`. In the 91-node layout the left wrist label is `left_hand_joint`.
 
-For a series, create `take = MocapTake(space=space, rate_hz=30, max_gap_s=0.1)` once. Call `take.add(frame)` on each incoming packet, including status frames. Call `take.trajectories()` for a frames × joints × 3 array, `take.write_c3d("walk.c3d")` for a single file, or `take.export("walk02")` for all four files. Use `hwm=120, conflate=False` on the receiver to queue packets in order during recording. Packets can still be lost. Takes are buffered in memory.
+To record the readings, create `take = MocapTake(space=MocapSpace(), rate_hz=30)` and use `MocapSubscriber(HOST, take=take)`. The receiver queues packets in order and appends each received sample from the first valid point. Call `take.export("walk02")` after closing the stream. The take stays in memory until export. If you already have an ARKit receiver, pass raw frames to `space.convert(frame)` for live use or `take.add(frame)` for recording. Use only one receiver.
 
 ## Align the axes
 

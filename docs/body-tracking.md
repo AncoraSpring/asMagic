@@ -13,7 +13,7 @@ Select ARKit or MediaPipe in the iPhone's Body Tracking settings and enable netw
 
 Both use `BodyTrackingDataSubscriber` and return `BodyTrackingFrame`. ARKit supplies joint positions and rotations. MediaPipe supplies positions and visibility/presence scores; its joint rotations are unavailable.
 
-**ARKit and MediaPipe are the only recognition models.** `common` is an SDK skeleton layout that selects twelve joints from the chosen model's output; it is not a third model or a separate data stream.
+For a single iPhone with ARKit, use [MocapSubscriber](mocap.md#subscribe-to-live-points) to read the same point labels and lab coordinates as C3D and trajectory CSV.
 
 ## Receive Every Person and Every Joint
 
@@ -68,46 +68,7 @@ With one person, the loop prints one person's data; with several people, it prin
 
 In the examples, `person` is one item from `frame.people`. Its left and right joint names refer to **that person's own body**, regardless of screen position or preview mirroring.
 
-The SDK's `common` layout selects shoulders, elbows, wrists, hips, knees and ankles on both sides: six body parts × two sides = twelve joints. It gives these joints the same anatomical names and a fixed row order for code shared between ARKit and MediaPipe.
-
-### Where the common joints come from
-
-- **ARKit:** the iPhone App reads the 91-node skeleton from `ARBodyAnchor.skeleton` and sends it on port 8100. The SDK maps twelve native joint names to the shared anatomical names.
-- **MediaPipe:** the App's Pose Landmarker processes camera images and outputs 33 landmarks per person, sent on port 8104. The SDK selects twelve of those landmarks by index. The App also uses available scene depth and camera pose for camera/world registration.
-
-| Shared body part | ARKit native name (left side) | MediaPipe indices (left / right) |
-| --- | --- | --- |
-| Shoulder | `left_arm_joint` | 11 / 12 |
-| Elbow | `left_forearm_joint` | 13 / 14 |
-| Wrist | `left_hand_joint` | 15 / 16 |
-| Hip | `left_upLeg_joint` | 23 / 24 |
-| Knee | `left_leg_joint` | 25 / 26 |
-| Ankle | `left_foot_joint` | 27 / 28 |
-
-ARKit's right-side names use `right_` in place of `left_`. For example, `left_arm_joint` becomes `person.joints.left_shoulder`; MediaPipe landmark 11 uses that same SDK name.
-
-With `model="mediapipe"`, `person.skeleton(layout="common")` selects twelve rows from that person's 33 MediaPipe landmarks. With `model="arkit"`, it selects twelve from the 91 ARKit nodes. It does not combine the models, run another prediction, or generate missing positions or rotations. Coordinate conventions and available fields still depend on the source model; MediaPipe joint rotations remain unavailable.
-
-![Front-view diagram of the twelve common joints; blue is anatomical left and orange is anatomical right](assets/body-common-joints.png)
-
-| Common row | Read with | Location |
-| ---: | --- | --- |
-| 0 | `person.joints.left_shoulder` | Left shoulder |
-| 1 | `person.joints.right_shoulder` | Right shoulder |
-| 2 | `person.joints.left_elbow` | Left elbow |
-| 3 | `person.joints.right_elbow` | Right elbow |
-| 4 | `person.joints.left_wrist` | Left wrist |
-| 5 | `person.joints.right_wrist` | Right wrist |
-| 6 | `person.joints.left_hip` | Left hip |
-| 7 | `person.joints.right_hip` | Right hip |
-| 8 | `person.joints.left_knee` | Left knee |
-| 9 | `person.joints.right_knee` | Right knee |
-| 10 | `person.joints.left_ankle` | Left ankle |
-| 11 | `person.joints.right_ankle` | Right ankle |
-
-The diagram's numbers are rows in `person.skeleton(layout="common")`. The default layout has the selected model's full set of joints and a different row order.
-
-The example explicitly selects all twelve joints. `body_joint` is the local variable for each joint selected from this list; each output line includes its anatomical location.
+This example reads individual joints from the selected recognition model.
 
 ```python
 from asmagic import BodyTrackingDataSubscriber
@@ -189,7 +150,7 @@ MediaPipe's hand landmarks are sparse body-pose points. For all 21 joints of eac
 
 ## Coordinate Spaces
 
-![Separate body origins on the left and one shared world origin on the right](assets/body-coordinate-spaces.png)
+![One person steps 1 m along world X. With the hip center as the body origin, Body X stays at zero and World X increases by 1 m.](assets/body-coordinate-spaces.png)
 
 Body-relative coordinates describe each person's posture around their own body origin. World coordinates place people in the same room coordinate frame; compare them only when world data exists and `frame.world_frame_id` matches.
 
@@ -210,12 +171,7 @@ MediaPipe body/model estimates can exist without depth; camera/world registratio
 
 `person.skeleton()` returns `BodyTrackingSkeleton`. All fields use the same row order within that snapshot.
 
-| Layout | Call | Number of rows |
-| --- | --- | ---: |
-| Complete model output | `person.skeleton()` | 33 for MediaPipe, 91 for ARKit |
-| Twelve shared major joints | `person.skeleton(layout="common")` | 12 for either model |
-
-ARKit extension joints, if supplied, append after its 91 standard rows. Use `skeleton.names` to identify rows rather than assuming a common row number matches the complete model's row number.
+Read all 33 MediaPipe landmarks or 91 ARKit joints. ARKit extension joints follow the standard rows. Use `skeleton.names` to identify them.
 
 | Field | Type and shape | Meaning |
 | --- | --- | --- |
@@ -230,7 +186,7 @@ ARKit extension joints, if supplied, append after its 91 standard rows. Use `ske
 | `bones` | NumPy `int32`, `(M, 2)` | Pairs of row IDs to connect when drawing the skeleton |
 | `parent_indices` | NumPy `int32`, `(N,)` | ARKit parent row IDs; `-1` when unavailable |
 
-The example reads all twelve shared rows for every person, prints the main arrays, and compares body/world positions by joint name. Remove `layout="common"` from both calls to read the complete 33- or 91-joint output.
+The example compares body and world positions by joint name.
 
 ```python
 from asmagic import BodyTrackingDataSubscriber
@@ -248,9 +204,8 @@ def main():
                 print("No person detected in this frame")
                 continue
             for person in frame.people:
-                # Omit layout="common" to read all 33 or 91 model-specific rows.
-                body = person.skeleton(space="body", layout="common")
-                world = person.skeleton(space="world", layout="common")
+                body = person.skeleton(space="body")
+                world = person.skeleton(space="world")
                 print(f"\nPerson {person.label} (ID: {person.id})")
                 print("Joint names:", body.names)
                 print("Body positions [x, y, z] (m):\n", body.positions)
